@@ -1,0 +1,32 @@
+{
+  "carimbo": {
+    "commit": "725419b",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "preprocess": "nirs_pipeline_v1.1_spec_dm_v2.0",
+  "glm": "nirs_pipeline_glm_v1.0_dm_v02",
+  "desenho": "v02",
+  "modelo": "AR40",
+  "runs": [
+    [
+      "sub-001",
+      1
+    ],
+    [
+      "sub-001",
+      2
+    ],
+    [
+      "sub-002",
+      1
+    ],
+    [
+      "sub-002",
+      2
+    ]
+  ]
+}

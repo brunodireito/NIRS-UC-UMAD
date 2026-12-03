@@ -35,4 +35,10 @@ da especificação v1.9 (2026-11-30) sobre o regressor de decisão.
 ## 2026-12-03 — Validação do módulo (F-REG.02 e F-REG.05)
 - `preprocess.py` reproduz os derivados do piloto: erro máximo 0,0 µM nas 4 runs.
 - `glm.py` reproduz os ajustes AR40 (A_piloto) do F-DM.69: diferença máxima 2,1e-7 µM.
-- Versão do módulo: nirs_pipeline_v1.1_spec_dm_v1.9.
+- Versão do módulo: nirs_pipeline_v1.1_spec_dm_v2.0 (a etiqueta mudou de v1.9 para v2.0 depois da validação; o código numérico não mudou, e o Run All do notebook 12 confirmou os mesmos resultados).
+
+## 2026-12-03 — Piloto DM com o módulo (notebook 20)
+- GLM v02 (AR40) nas 4 runs do piloto: posto completo, covariância válida e AR estacionário em todos os ajustes.
+- Correlação decisao–decisao_rt < 0,001 (centragem por run).
+- Comparação v02 vs A_piloto (78 canais HbO): r = 0,999 (vídeo) e 0,965 (decisão).
+- Agregação por ROI: média simples dos canais válidos (provisório); sensibilidade ponderada pelo inverso da variância a decidir antes do lote.

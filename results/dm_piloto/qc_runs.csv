@@ -1,0 +1,5 @@
+﻿sujeito,run,n_pares,n_pares_maus,n_longos_validos,run_processavel,n_curtos_validos,pares_removidos_intensidade,fs_hz,n_amostras
+sub-001,1,28,9,19,True,0,[],10.172526041666668,4323
+sub-001,2,28,6,19,True,3,[],10.172526041666668,4271
+sub-002,1,28,8,20,True,0,[],10.172526041666666,4757
+sub-002,2,28,8,20,True,0,[],10.172526041666668,4278
