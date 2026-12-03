@@ -1,0 +1,4 @@
+﻿sujeito,run,tarefa,motivo,com_regra
+sub-012,2,DM,100/110/160 fora do esperado (informativo),True
+sub-015,1,DM,120/130/150 ≠ 10 no SNIRF,True
+sub-024,1,Stroop,blocos ≠ 5+5,True

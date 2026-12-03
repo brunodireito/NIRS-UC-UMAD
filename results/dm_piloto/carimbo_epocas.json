@@ -1,0 +1,23 @@
+{
+  "carimbo": {
+    "commit": "d8c55ae",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "preprocess": "nirs_pipeline_v1.1_spec_dm_v2.0",
+  "janelas": {
+    "video": [
+      5,
+      15
+    ],
+    "decisao": [
+      3,
+      11
+    ]
+  },
+  "baseline_s": 1.0,
+  "sensibilidade": "baseline 5 s no vídeo"
+}

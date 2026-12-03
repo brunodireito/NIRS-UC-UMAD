@@ -1,0 +1,5 @@
+﻿sujeito,run,n_pares_maus,n_curtos_validos,n_longos_validos,n_amostras,n_pares_maus_ref,n_curtos_validos_ref,n_longos_validos_ref,n_amostras_ref,n_canais_hemo,run_processavel,sci_curtos_ok,equivalente_3c1
+sub-001,1,9,0,19,4000,9,0,19,4000,56,True,True,True
+sub-001,2,6,3,19,3823,6,3,19,3823,56,True,True,True
+sub-002,1,8,0,20,3938,8,0,20,3938,56,True,True,True
+sub-002,2,8,0,20,3691,8,0,20,3691,56,True,True,True

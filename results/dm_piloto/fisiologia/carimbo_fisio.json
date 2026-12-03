@@ -1,0 +1,96 @@
+{
+  "carimbo": {
+    "commit": "d8c55ae",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "especificacao": "F-DM.39A/39B.3 (3.b1 atualizado); GSR: grelha uniforme + resample_poly kaiser 5.0; HR: \u00faltima observa\u00e7\u00e3o",
+  "janelas_s": {
+    "baseline": [
+      -1.0,
+      0.0
+    ],
+    "video": [
+      5.0,
+      15.0
+    ],
+    "decisao": [
+      3.0,
+      11.0
+    ]
+  },
+  "limiar_omissao_s": 5.9,
+  "parametros": {
+    "sub-001_run1": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 4323,
+      "n_cobertura_original": 4322,
+      "n_preparadas": 4322,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 1,
+      "ultimo_indice_retido": 4322,
+      "gsr_sd": 1.037543873508031,
+      "hr_sd": 2.90408118868503
+    },
+    "sub-001_run2": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 4271,
+      "n_cobertura_original": 4270,
+      "n_preparadas": 4270,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 1,
+      "ultimo_indice_retido": 4270,
+      "gsr_sd": 1.3241310139662565,
+      "hr_sd": 3.579750847277578
+    },
+    "sub-002_run1": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 4757,
+      "n_cobertura_original": 4755,
+      "n_preparadas": 4755,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 2,
+      "ultimo_indice_retido": 4756,
+      "gsr_sd": 2.5137335193461263,
+      "hr_sd": 5.156382786421163
+    },
+    "sub-002_run2": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 4278,
+      "n_cobertura_original": 4276,
+      "n_preparadas": 4276,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 2,
+      "ultimo_indice_retido": 4277,
+      "gsr_sd": 1.0012446242006108,
+      "hr_sd": 2.38757347831884
+    }
+  }
+}

@@ -1,0 +1,10 @@
+﻿sujeito,tarefa,run,alvo,decisao,motivo,fonte,data_regra
+sub-014,DM+Stroop,todas,participante,exclui,federado atual em modalidade individual,desenho do estudo,2026-12-03
+sub-023,DM+Stroop,todas,participante,exclui,federado atual em modalidade individual,desenho do estudo,2026-12-03
+sub-032,DM+Stroop,todas,participante,exclui,federado atual em modalidade individual,desenho do estudo,2026-12-03
+sub-024,Stroop,1,fNIRS+fisiologia,exclui_principal,sem marcadores no SNIRF; reconstrução pelo relógio só como sensibilidade (±1 s),F-ST.01/02,2026-12-03
+sub-015,DM,1,run,inclui_com_sensibilidade,6 tentativas completas no fNIRS (10 no PsychoPy); sensibilidade sem a run,F-DM.47-58,2026-12-03
+sub-012,DM,2,run,inclui,sem marcador 100; o baseline inicial não entra no GLM,F-DM.47-58,2026-12-03
+sub-042,DM+Stroop,todas,"HR, SpO2, PPG",exclui_fisiologia,falha do sensor PPG (HR fora de 40-180 bpm),F-FIS.01/02,2026-12-03
+sub-047,Stroop,1,HR (janela final),exclui_janela,HR falhou no fim da run,F-FIS.01,2026-12-03
+sub-045,DM+Stroop,todas,CSV PsychoPy,regra,CSV duplicados (Cópia): usar o completo mais recente,F-DM.58,2026-12-03

@@ -1,0 +1,12 @@
+{
+  "carimbo": {
+    "commit": "d8c55ae",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "n_participantes": 54,
+  "n_elegiveis": 51
+}

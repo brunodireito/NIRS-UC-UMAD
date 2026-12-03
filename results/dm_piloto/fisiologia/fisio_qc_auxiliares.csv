@@ -1,0 +1,17 @@
+﻿sujeito,run,sinal,presente,nome_original,unidade,n,t_ini_s,t_fim_s,dt_mediano_s,finitos,min,max,bate_com_F_DM_37A
+sub-001,1,GSR,True,GSR,µS,212447,0.0862,424.971,0.002,True,3.6347,9.0614,True
+sub-001,1,HR,True,Heartrate,1/min,212447,0.0862,424.971,0.002,True,88.0,103.0,True
+sub-001,1,PPG,True,PPG,ADU,212447,0.0862,424.971,0.002,True,16.079,16.715,True
+sub-001,1,SpO2,True,SpO2,%,212447,0.0862,424.971,0.002,True,93.0,100.0,True
+sub-001,2,GSR,True,GSR,µS,209884,0.09,419.85,0.002,True,3.6987,10.2737,True
+sub-001,2,HR,True,Heartrate,1/min,209884,0.09,419.85,0.002,True,84.0,103.0,True
+sub-001,2,PPG,True,PPG,ADU,209884,0.09,419.85,0.002,True,15.969,17.035,True
+sub-001,2,SpO2,True,SpO2,%,209884,0.09,419.85,0.002,True,93.0,100.0,True
+sub-002,1,GSR,True,GSR,µS,233788,0.1306,467.698,0.002,True,0.8545,11.42,True
+sub-002,1,HR,True,Heartrate,1/min,233788,0.1306,467.698,0.002,True,56.0,82.0,True
+sub-002,1,PPG,True,PPG,ADU,233788,0.1306,467.698,0.002,True,15.457,17.89,True
+sub-002,1,SpO2,True,SpO2,%,233788,0.1306,467.698,0.002,True,97.0,100.0,True
+sub-002,2,GSR,True,GSR,µS,210224,0.1236,420.566,0.002,True,7.1648,13.1111,True
+sub-002,2,HR,True,Heartrate,1/min,210224,0.1236,420.566,0.002,True,50.0,63.0,True
+sub-002,2,PPG,True,PPG,ADU,210224,0.1236,420.566,0.002,True,15.468,17.293,True
+sub-002,2,SpO2,True,SpO2,%,210224,0.1236,420.566,0.002,True,99.0,100.0,True

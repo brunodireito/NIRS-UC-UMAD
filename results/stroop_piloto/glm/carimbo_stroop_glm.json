@@ -1,0 +1,47 @@
+{
+  "carimbo": {
+    "commit": "d8c55ae",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "preprocessamento": {
+    "sci_limiar": 0.7,
+    "sci_banda_hz": [
+      0.7,
+      1.5
+    ],
+    "sci_transicao_hz": 0.3,
+    "curto_max_m": 0.01,
+    "longo_min_m": 0.015,
+    "ppf": 6.0,
+    "filtro_hz": [
+      0.01,
+      0.5
+    ],
+    "filtro_ordem": 4,
+    "min_pares_longos_validos": 12,
+    "versao": "nirs_pipeline_v1.1_spec_stroop_v0.1"
+  },
+  "glm": {
+    "hrf": "spm",
+    "deriva": "cosine",
+    "high_pass_hz": 0.005,
+    "oversampling": 50,
+    "inicio_diag_amostras": 40,
+    "acf_ate_s": 20.0,
+    "limiar_omissao_s": 5.9,
+    "random_state": 0
+  },
+  "versao_glm": "nirs_pipeline_glm_v1.0_stroop_v0.1",
+  "modelo": "AR40",
+  "contraste": {
+    "Incongruente_menos_Congruente": {
+      "Incongruente": 1.0,
+      "Congruente": -1.0
+    }
+  },
+  "base": "3.c1 etapas 1-18; decisoes Stroop v0.1: sinal sem filtro hemodinamico, deriva cosine 0.005 Hz, HRF SPM, AR40"
+}

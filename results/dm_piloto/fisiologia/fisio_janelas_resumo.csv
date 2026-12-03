@@ -1,0 +1,17 @@
+﻿sujeito,run,fase,sinal,n,media,dp
+sub-001,1,decisao,GSR,10,1.459,0.975
+sub-001,1,decisao,HR,10,0.864,2.13
+sub-001,1,video,GSR,10,-0.603,0.398
+sub-001,1,video,HR,10,-0.844,3.166
+sub-001,2,decisao,GSR,10,1.148,0.781
+sub-001,2,decisao,HR,10,1.717,2.955
+sub-001,2,video,GSR,10,-0.451,1.266
+sub-001,2,video,HR,10,-0.577,3.958
+sub-002,1,decisao,GSR,10,0.469,0.639
+sub-002,1,decisao,HR,10,0.252,1.64
+sub-002,1,video,GSR,10,-0.342,0.974
+sub-002,1,video,HR,10,-0.192,2.3
+sub-002,2,decisao,GSR,10,0.974,0.955
+sub-002,2,decisao,HR,10,0.921,1.114
+sub-002,2,video,GSR,10,-1.415,0.983
+sub-002,2,video,HR,10,-0.917,1.619

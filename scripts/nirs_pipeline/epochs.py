@@ -59,3 +59,26 @@ def resumir_run(df_tentativas, excluir_omissoes_na_decisao=True):
         dp_uM=("media_janela_uM", "std"),
         n_tentativas=("media_janela_uM", "size"),
     )
+def curvas_roi(raw_f, tri, fase, pares_roi, baseline_s=BASELINE_S, pre_s=5.0, tmax_s=None):
+    cfg = FASES[fase]
+    tmax = tmax_s if tmax_s is not None else cfg["janela_s"][1]
+    onsets = tri[:, cfg["coluna_onset"]]
+    idx = raw_f.time_as_index(onsets, use_rounding=True)
+    eventos = np.column_stack([idx + raw_f.first_samp, np.zeros(len(idx), int), np.ones(len(idx), int)]).astype(int)
+    ep = mne.Epochs(
+        raw_f, eventos, event_id={fase: 1}, tmin=-pre_s, tmax=tmax, baseline=(-baseline_s, 0.0),
+        picks=raw_f.ch_names, preload=True, reject=None, flat=None, detrend=None, proj=False,
+        reject_by_annotation=True, event_repeated="error", verbose=False,
+    )
+    if len(ep) != len(tri):
+        raise RuntimeError(f"{fase}: {len(tri) - len(ep)} epoca(s) perdida(s).")
+    dados = ep.get_data() * 1e6
+    omissao = (tri[:, 2] - tri[:, 1]) >= LIMIAR_OMISSAO_S
+    tipos = np.array(ep.get_channel_types())
+    pares = np.array([n.split()[0] for n in ep.ch_names])
+    saida = {}
+    for crom in ("hbo", "hbr"):
+        sel = np.isin(pares, pares_roi) & (tipos == crom)
+        if sel.any():
+            saida[crom] = dados[:, sel, :].mean(axis=1)
+    return ep.times, saida, omissao

@@ -42,3 +42,30 @@ da especificação v1.9 (2026-11-30) sobre o regressor de decisão.
 - Correlação decisao–decisao_rt < 0,001 (centragem por run).
 - Comparação v02 vs A_piloto (78 canais HbO): r = 0,999 (vídeo) e 0,965 (decisão).
 - Agregação por ROI: média simples dos canais válidos (provisório); sensibilidade ponderada pelo inverso da variância a decidir antes do lote.
+
+## 2026-12-03 — Piloto DM: épocas (notebook 21)
+- Concordância épocas–GLM (24 pontos ROI×run): vídeo HbO r = 0,88 (centrado por run: 0,88); decisão HbO r = 0,73 (centrado: 0,20).
+- Leitura: no vídeo há acordo regional; na decisão o acordo vem sobretudo da componente comum à run.
+- Limitação confirmada: baseline da decisão = último segundo do vídeo, ainda dentro da resposta ao vídeo. A queda de HbO após o fim do vídeo aparece como resposta negativa de decisão (sub-002 run 1).
+- Sub-002 run 1 e sub-001 run 2: HbO e HbR a mover-se no mesmo sentido em várias ROI (compatível com componente sistémica; sem SSR). Sinalizado para QC; sem exclusões.
+- GLM é a medida de referência para a fase de decisão; épocas como complemento com a limitação declarada.
+- A discutir com o Professor: sensibilidade com baseline pré-vídeo na decisão.
+
+## 2026-12-03 — Auditoria dos dados brutos (notebook 10)
+- Coorte analítica: 51 participantes (excluídos sub-014, sub-023, sub-032 nas duas tarefas).
+- DM: 102 runs com SNIRF e CSV; 10 tentativas por run; 8 omissões; único desvio crítico: sub-015 run 1 (6 tentativas completas; incluída com sensibilidade sem a run).
+- Stroop: 54 participantes × 2 runs, todas com SNIRF e CSV; blocos de 10,0 s com intervalo de 25,51 s; único desvio: sub-024 run 1 (sem marcadores; exclusão principal, reconstrução só como sensibilidade).
+- Desvios sem regra: 0.
+
+## 2026-12-03 — Fisiologia do piloto DM (notebook 22)
+- Auxiliares SNIRF (GSR, FC, PPG, SpO2) das 4 runs batem com F-DM.37A; preparação temporal (GSR reamostrado, FC última observação) equivalente a F-DM.39B.3.
+- Médias de janela (baseline −1 a 0 s; vídeo 5-15 s, decisão 3-11 s): GSR desce no vídeo e sobe na decisão nas 4 runs; FC com o mesmo sinal, mas fraca.
+- O sub-002 run 1 não se distingue das restantes nas médias de GSR/FC. A hipótese de componente sistémica não é confirmada nem excluída; GSR/FC como sensibilidade no GLM mantêm-se.
+- Limitação: baseline do vídeo pode conter recuperação do GSR da decisão anterior; n = 2, descritivo.
+
+## 2026-12-03 — Stroop piloto: pré-processamento e GLM (notebook 30)
+- `preprocessar_run` (módulo DM, sem alterações) reproduz os resumos do 3.c1 nas 4 runs (pares maus 9/6/8/8, longos válidos 19/19/20/20, curtos válidos 0/3/0/0, 56 canais).
+- GLM Stroop v0.1: HRF SPM, deriva cosine 0,005 Hz (regra: maior intervalo da mesma condição 76,5 s → corte 0,0065 Hz), AR40, sinal sem filtro hemodinâmico. Resíduos quase brancos (pico ACF mediano 0,049–0,073).
+- Contraste Incongruente − Congruente por canal calculado em `ajustar_canais(contrastes=...)`. Piloto n = 2, descritivo, sem interpretação do efeito.
+- Sensibilidades: duração PsychoPy desprezável; deriva 0,01 Hz e HRF Glover alteram o contraste (HRF mais). Reportar SPM e Glover no desfecho primário do lote.
+- sub-001 run 1: HbO↓ e HbR↑ na touca inteira; hipótese de componente sistémica, a verificar com GSR/FC (notebook 32).

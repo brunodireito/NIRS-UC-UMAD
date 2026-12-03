@@ -1,0 +1,5 @@
+﻿sujeito,run,n_amostras,n_colunas,colunas_deriva,posto,finito,corr_Cong_Incong,VIF_Cong,VIF_Incong
+sub-001,1,4000,6,3,6,True,-0.1576,1.128,1.139
+sub-001,2,3823,6,3,6,True,-0.1685,1.137,1.133
+sub-002,1,3938,6,3,6,True,-0.1614,1.146,1.114
+sub-002,2,3691,6,3,6,True,-0.1763,1.112,1.157
