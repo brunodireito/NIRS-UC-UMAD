@@ -1,2 +1,9 @@
 *.egg-info
 /data
+*.fif
+*.snirf
+*.nirs
+*.wings
+**/checkpoints/
+__pycache__/
+.ipynb_checkpoints/

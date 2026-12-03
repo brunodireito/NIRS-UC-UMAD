@@ -23,7 +23,7 @@ class ConfigNIRS:
     filtro_hz: tuple = (0.01, 0.50)
     filtro_ordem: int = 4
     min_pares_longos_validos: int = 12
-    versao: str = "nirs_pipeline_v1.1_spec_dm_v1.9"
+    versao: str = "nirs_pipeline_v1.1_spec_dm_v2.0"
 
 
 CFG = ConfigNIRS()

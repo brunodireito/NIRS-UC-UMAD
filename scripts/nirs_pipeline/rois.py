@@ -1,3 +1,6 @@
+"""Mapa canal-ROI (fOLD, especificidade >= 0,50) e regras de validade e de deriva."""
+import numpy as np
+
 ROIS = {
     "DLPFC_E": ["S1_D2", "S3_D2", "S4_D2"],
     "DLPFC_D": ["S4_D5", "S6_D5", "S7_D5"],
@@ -11,7 +14,8 @@ MIN_VALIDOS = {"DLPFC_E": 2, "DLPFC_D": 2, "IFG_E": 1, "IFG_D": 1, "FP_E": 2, "F
 
 
 def pares_validos_da_roi(roi, pares_validos):
-    return [p for p in ROIS[roi] if p in set(pares_validos)]
+    validos = set(pares_validos)
+    return [p for p in ROIS[roi] if p in validos]
 
 
 def roi_valida(roi, pares_validos):
@@ -19,7 +23,6 @@ def roi_valida(roi, pares_validos):
 
 
 def regra_deriva_hz(onsets_mesma_condicao_s, maximo_hz=0.01):
-    import numpy as np
     gaps = []
     for ons in onsets_mesma_condicao_s:
         ons = np.sort(np.asarray(ons, float))
