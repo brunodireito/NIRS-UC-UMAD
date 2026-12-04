@@ -1,0 +1,46 @@
+{
+  "carimbo": {
+    "commit": "bfa9096",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "versao_epocas": "nirs_pipeline_epocas_stroop_v0.1",
+  "preprocessamento": {
+    "sci_limiar": 0.7,
+    "sci_banda_hz": [
+      0.7,
+      1.5
+    ],
+    "sci_transicao_hz": 0.3,
+    "curto_max_m": 0.01,
+    "longo_min_m": 0.015,
+    "ppf": 6.0,
+    "filtro_hz": [
+      0.01,
+      0.5
+    ],
+    "filtro_ordem": 4,
+    "min_pares_longos_validos": 12,
+    "versao": "nirs_pipeline_v1.1_spec_stroop_v0.1"
+  },
+  "baseline_s": [
+    -1.0,
+    0.0
+  ],
+  "baseline_sensibilidade_s": [
+    -5.0,
+    0.0
+  ],
+  "janela_s": [
+    5.0,
+    15.0
+  ],
+  "epoca_s": [
+    -5.0,
+    24.0
+  ],
+  "sinal": "long_f (0,01-0,5 Hz), sem rejeicao"
+}

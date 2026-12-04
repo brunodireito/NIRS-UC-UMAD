@@ -1,0 +1,34 @@
+{
+  "carimbo": {
+    "commit": "bfa9096",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "versao_qc_sci": "nirs_pipeline_qc_sci_v0.1",
+  "mne": "1.12.1",
+  "regra": {
+    "limiar_sci": 0.7,
+    "banda_hz": [
+      0.7,
+      1.5
+    ],
+    "transicao_hz": 0.3,
+    "curto_max_m": 0.01,
+    "longo_min_m": 0.015
+  },
+  "participantes": 51,
+  "excluidos": [
+    "sub-014",
+    "sub-023",
+    "sub-032"
+  ],
+  "cego_ao_grupo": true,
+  "limiares_pre_fixados": {
+    "run_processavel_longos": 12,
+    "sensibilidade_longos": 10,
+    "ssr_curtos_elegiveis": 1
+  }
+}

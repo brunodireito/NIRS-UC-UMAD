@@ -1,0 +1,100 @@
+{
+  "carimbo": {
+    "commit": "bfa9096",
+    "python": "3.12.16",
+    "mne": "1.12.1",
+    "nilearn": "0.14.1",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6"
+  },
+  "versao_fisio_stroop": "nirs_pipeline_fisio_stroop_v0.1",
+  "especificacao": "F-DM.39A/39B.3 (3.b1 atualizado) para a prepara\u00e7\u00e3o; GSR: grelha uniforme + resample_poly kaiser 5.0; HR: \u00faltima observa\u00e7\u00e3o",
+  "baseline_s": [
+    -1.0,
+    0.0
+  ],
+  "janela_s": [
+    5.0,
+    15.0
+  ],
+  "epoca_s": [
+    -5.0,
+    24.0
+  ],
+  "hr_plausivel_bpm": [
+    40.0,
+    180.0
+  ],
+  "fracao_valida_min": 0.8,
+  "min_blocos_validos": 3,
+  "parametros": {
+    "sub-001_run1": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 4000,
+      "n_cobertura_original": 3998,
+      "n_preparadas": 3998,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 2,
+      "ultimo_indice_retido": 3999,
+      "gsr_sd": 1.208561642987786,
+      "hr_sd": 3.4532667638460253
+    },
+    "sub-001_run2": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 3823,
+      "n_cobertura_original": 3822,
+      "n_preparadas": 3822,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 1,
+      "ultimo_indice_retido": 3822,
+      "gsr_sd": 1.4273147452731108,
+      "hr_sd": 3.763869621907482
+    },
+    "sub-002_run1": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 3938,
+      "n_cobertura_original": 3937,
+      "n_preparadas": 3937,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 1,
+      "ultimo_indice_retido": 3937,
+      "gsr_sd": 1.3878890846476022,
+      "hr_sd": 3.682229017778368
+    },
+    "sub-002_run2": {
+      "fs_aux_uniforme_hz": 499.9999999976126,
+      "fs_fnirs_hz": 10.172526041666787,
+      "fs_intermedia_hz": 20.345052083236187,
+      "up": 125,
+      "down": 3072,
+      "janela": "kaiser_5.0",
+      "padtype": "line",
+      "n_grelha_fnirs": 3691,
+      "n_cobertura_original": 3690,
+      "n_preparadas": 3690,
+      "n_adicionais_fora_cobertura": 0,
+      "primeiro_indice_retido": 1,
+      "ultimo_indice_retido": 3690,
+      "gsr_sd": 1.5225744587578476,
+      "hr_sd": 3.8878567220015796
+    }
+  }
+}

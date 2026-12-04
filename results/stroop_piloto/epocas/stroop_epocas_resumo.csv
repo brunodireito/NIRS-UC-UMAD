@@ -1,0 +1,17 @@
+﻿sujeito,run,cromoforo,condicao,n_blocos,media_entre_blocos_uM,dp_entre_blocos_uM
+sub-001,1,hbo,Congruente,5,0.0833,0.2283
+sub-001,1,hbo,Incongruente,5,0.1011,0.1819
+sub-001,1,hbr,Congruente,5,-0.042,0.1024
+sub-001,1,hbr,Incongruente,5,0.0092,0.0293
+sub-001,2,hbo,Congruente,5,-0.0584,0.2006
+sub-001,2,hbo,Incongruente,5,-0.1301,0.2064
+sub-001,2,hbr,Congruente,5,-0.0103,0.1164
+sub-001,2,hbr,Incongruente,5,0.026,0.06
+sub-002,1,hbo,Congruente,5,0.1309,0.2499
+sub-002,1,hbo,Incongruente,5,0.1986,0.2121
+sub-002,1,hbr,Congruente,5,0.0075,0.026
+sub-002,1,hbr,Incongruente,5,0.0297,0.0232
+sub-002,2,hbo,Congruente,5,0.1314,0.1436
+sub-002,2,hbo,Incongruente,5,0.0948,0.2005
+sub-002,2,hbr,Congruente,5,0.0265,0.0266
+sub-002,2,hbr,Incongruente,5,0.0228,0.0318

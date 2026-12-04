@@ -69,3 +69,31 @@ da especificação v1.9 (2026-11-30) sobre o regressor de decisão.
 - Contraste Incongruente − Congruente por canal calculado em `ajustar_canais(contrastes=...)`. Piloto n = 2, descritivo, sem interpretação do efeito.
 - Sensibilidades: duração PsychoPy desprezável; deriva 0,01 Hz e HRF Glover alteram o contraste (HRF mais). Reportar SPM e Glover no desfecho primário do lote.
 - sub-001 run 1: HbO↓ e HbR↑ na touca inteira; hipótese de componente sistémica, a verificar com GSR/FC (notebook 32).
+
+## 2026-12-04 — Stroop piloto: épocas por bloco (notebook 31)
+- Módulo `epochs_stroop.py`, separado do `epochs.py` do DM (que depende das tentativas 120/130/150). Baseline −1 a 0 s, janela 5–15 s, sinal 0,01–0,5 Hz, época −5 a +24 s, sem rejeição. 10 épocas por run (5 + 5), sem perdas.
+- Concordância épocas–GLM (78 canais-run), HbO: congruente r = 0,835, incongruente r = 0,820, contraste r = −0,114 (centrado por run 0,408). As condições concordam; o contraste por run é dominado por ruído.
+- Sensibilidade da baseline (−5 a 0 s contra −1 a 0 s): mediana |Δ| HbO 0,05–0,17 µM. Baseline de −1 a 0 s mantida por pré-especificação (DM); GLM é a referência.
+- Curvas sem ROI. No sub-002 run 1, HbO↑ e HbR↑ nas duas condições (padrão não canónico); hipótese sistémica a testar nos notebooks 32 e 34.
+
+## 2026-12-04 — Stroop piloto: fisiologia por bloco (notebook 32)
+- `physio_stroop.py` reutiliza `physio.py` (DM, sem alterações). Leitura e grelha iguais ao 3.c1 (4000/3823/3938/3691 amostras); marcadores 1 e 2; diferenças MNE-SNIRF ≤ 1,8e-7 s; preparação 125/3072, 1–2 amostras fora de cobertura.
+- Validade: 40/40 blocos com GSR e FC válidos; as 4 runs têm FC e GSR (≥ 3 blocos por condição). SpO2 com mínimos de 75–80% em duas runs; PPG e SpO2 só inventariados.
+- Médias de janela (5–15 s, baseline −1–0 s): sem resposta autonómica específica de condição (diferença incong. − cong. com sinais mistos, dentro do DP entre blocos). FC desacelera 2,5–4,5 bpm nas duas condições no sub-001. Um bloco (sub-001 run 2, bloco 4: +3,4 µS) domina a média incongruente de GSR; no lote usar mediana entre blocos e mostrar blocos individuais.
+- Hipótese sistémica do sub-001 run 1 (efeito de condição): nem apoiada nem afastada.
+
+## 2026-12-04 — Stroop piloto: sensibilidade com GSRz e HRz (notebook 34)
+- Replica F-DM.39C/40B: z-score por run (ddof = 1), sem atrasos, detrending nem ortogonalização, AR40 estimado por desenho, mesmas amostras e canais. Referência na cobertura comum igual à do notebook 30 (|Δ| mediano ≤ 0,0005 µM).
+- Desenhos de posto completo e VIF < 1,5; condicionamento normalizado 3,2–3,6 em três runs e 9,9 no sub-001 run 1 (caso análogo no DM, mantido). Resíduos com pico da ACF equivalente (≈ 0,05–0,075).
+- Efeito no contraste HbO: |Δ| mediano 0,006–0,045 µM (máximo 0,12), 0–4 inversões por run, razão SE 0,90–0,97; HbR desprezável. Sensibilidade menor do que na decisão do DM.
+- O padrão global do sub-001 run 1 não é explicado por GSR e FC. A sensibilidade maior no sub-001 run 2 coincide com o pico de GSR do bloco 4 (hipótese; GSR e FC não foram separados).
+- Fisiologia como sensibilidade pré-especificada; primário sem GSR e FC (decisão D3 do DM). SSR por avaliar com os canais curtos de todas as runs.
+
+## 2026-12-04 — QC do SCI em lote (notebook 35), DM e Stroop, 51 participantes
+- Regra igual à Etapa 4 do 3.c1. Piloto reproduzido (dif. SCI dos curtos ≤ 4,8e-5; longos válidos e curtos elegíveis iguais). 204 runs, 0 erros, 28 pares (20 longos + 8 curtos) em todas.
+- Pares longos válidos por run: DM mínimo 14, mediana 20; Stroop mínimo 15, mediana 20. Nenhuma run < 12 nem < 10: a regra de run processável não exclui nenhuma run.
+- Curtos elegíveis (SCI ≥ 0,7): DM em 3 de 102 runs, Stroop em 7 de 102. 7 de 51 participantes têm algum curto elegível (44 nenhum). SCI mediano dos curtos ≈ 0,03; fração com SCI ≥ 0,7/0,5/0,3: DM 1,0/3,3/7,4%, Stroop 2,6/4,7/9,3%.
+- Proposta: SSR não viável como sensibilidade (cobertura de 3–7% das runs, concentrada em poucos participantes; ausência não aleatória). Fisiologia como sensibilidade: GSRz e HRz (F-DM.40B, notebook 34). Causa do SCI baixo nos curtos por esclarecer (célula 8).
+- Diagnóstico dos curtos: os 8 pares falham de forma semelhante (elegíveis 0–2,5% por par; SCI mediano 0,016–0,035). Curtos não elegíveis: intensidade média mediana 0,077 (elegíveis 0,335), CV mediano 37% (longos 2,8%) e fração cardíaca ≈ 0,37 (≈ espetro plano). Compatível com sinal no limite do ruído e sem pulsação coerente; saturação improvável. Unidades dos detetores curtos podem diferir dos longos (comparação absoluta de intensidade cautelosa).
+- Elegibilidade varia entre tarefas na mesma sessão (sub-005: 7 curtos elegíveis no Stroop, 0 no DM). Só 6 runs de 4 participantes têm ≥ 2 curtos elegíveis. SSR não viável como sensibilidade; limiar de 0,7 mantido (relaxar tornaria o regressor ruído).
+- Sinal bruto (Stroop run 1, sub-002 e sub-005): par curto S1_D8 com intensidade média 0,006–0,059 (longo S1_D1: 492–735), CV de 52% (sub-002) e 363–377% (sub-005), espetro plano sem pico cardíaco; longo com pico a ~1 Hz e CV de 1,3–3,1%. Sem saturação (1 amostra no máximo e 1 no mínimo); sem quantização grosseira no sub-002 (3473 valores únicos em 3938). No sub-005 o par tem 437–535 valores únicos em 4279, perto do piso, com um transiente isolado a ~72 s. O par S1_D8 do sub-005 provavelmente não é elegível (não verificado). Causa (configuração ou ganho dos detetores curtos contra contacto) por esclarecer.

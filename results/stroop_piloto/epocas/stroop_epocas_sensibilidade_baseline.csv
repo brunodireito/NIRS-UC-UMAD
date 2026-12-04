@@ -1,0 +1,17 @@
+﻿sujeito,run,cromoforo,condicao,delta_abs_mediano_uM,delta_abs_max_uM
+sub-001,1,hbo,Congruente,0.0918,0.4795
+sub-001,1,hbo,Incongruente,0.0817,0.2702
+sub-001,1,hbr,Congruente,0.0247,0.2485
+sub-001,1,hbr,Incongruente,0.0363,0.1937
+sub-001,2,hbo,Congruente,0.0795,0.278
+sub-001,2,hbo,Incongruente,0.0986,0.3803
+sub-001,2,hbr,Congruente,0.0282,0.1407
+sub-001,2,hbr,Incongruente,0.0282,0.1881
+sub-002,1,hbo,Congruente,0.0541,0.1943
+sub-002,1,hbo,Incongruente,0.0629,0.449
+sub-002,1,hbr,Congruente,0.0122,0.0475
+sub-002,1,hbr,Incongruente,0.0165,0.1096
+sub-002,2,hbo,Congruente,0.169,0.3254
+sub-002,2,hbo,Incongruente,0.0636,0.3954
+sub-002,2,hbr,Congruente,0.0179,0.0719
+sub-002,2,hbr,Incongruente,0.0133,0.1039
