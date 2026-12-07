@@ -1,8 +1,10 @@
-"""Fisiologia (GSR e FC) do Stroop por bloco: epocas, janelas e validade da FC.
+"""Fisiologia (GSR e FC) do Stroop por bloco: epocas, janelas e validade.
 
 Reutiliza a leitura (ler_snirf_fisio), a preparacao temporal (preparar_gsr_hr) e as funcoes de epocas do
 physio.py do DM, que nao se alteram. Janela e baseline iguais as das epocas fNIRS do Stroop.
 So leitura: nada e escrito em disco por este modulo.
+v0.2 (2026-12-07): bloco com FC valida so se nao houver nenhuma amostra fora de 40-180 bpm (inclui o codigo 511 do
+dispositivo) entre -1 e +15 s do inicio do bloco.
 """
 from __future__ import annotations
 
@@ -13,7 +15,7 @@ import pandas as pd
 
 from . import physio as ph
 
-VERSAO_FISIO_STROOP = "nirs_pipeline_fisio_stroop_v0.1"
+VERSAO_FISIO_STROOP = "nirs_pipeline_fisio_stroop_v0.2"
 CONDICOES = {"1": "Congruente", "2": "Incongruente"}
 BASELINE_S = ph.BASELINE_S
 JANELA_S = (5.0, 15.0)
@@ -54,7 +56,8 @@ def _valores_janela(t, y, onset, janela, fs):
 
 
 def tabela_blocos(epocas, preparado, sujeito, run, fs):
-    """Media na janela por bloco (GSR e FC, apos baseline) e validade: cobertura >= 80% e FC plausivel (40-180 bpm)."""
+    """Media na janela por bloco (GSR e FC, apos baseline) e validade.
+    GSR valido: cobertura da janela >= 80%. FC valida: nenhuma amostra fora de 40-180 bpm entre -1 e +15 s (baseline e janela)."""
     blocos = epocas["blocos"]
     rel, mat_g = epocas["GSR"]
     _, mat_h = epocas["HR"]
@@ -65,7 +68,7 @@ def tabela_blocos(epocas, preparado, sujeito, run, fs):
     gsr = preparado["GSR"].to_numpy(dtype=float)
     linhas = []
     for i, b in blocos.iterrows():
-        vh = _valores_janela(t, hr, b["onset"], JANELA_S, fs)
+        vh = _valores_janela(t, hr, b["onset"], (BASELINE_S[0], JANELA_S[1]), fs)
         vg = _valores_janela(t, gsr, b["onset"], JANELA_S, fs)
         cob_h, cob_g = float(np.mean(np.isfinite(vh))), float(np.mean(np.isfinite(vg)))
         plaus = float(np.mean(np.isfinite(vh) & (vh >= HR_MIN_BPM) & (vh <= HR_MAX_BPM)))
@@ -74,7 +77,7 @@ def tabela_blocos(epocas, preparado, sujeito, run, fs):
             "GSR_media_janela": float(mg[i]), "HR_media_janela": float(mh[i]),
             "cobertura_gsr": cob_g, "cobertura_hr": cob_h, "frac_hr_plausivel": plaus,
             "gsr_valido": bool(cob_g >= FRACAO_VALIDA_MIN and np.isfinite(mg[i])),
-            "hr_valido": bool(plaus >= FRACAO_VALIDA_MIN and np.isfinite(mh[i])),
+            "hr_valido": bool(plaus >= 1.0 - 1e-9 and np.isfinite(mh[i])),
         })
     return pd.DataFrame(linhas)
 
