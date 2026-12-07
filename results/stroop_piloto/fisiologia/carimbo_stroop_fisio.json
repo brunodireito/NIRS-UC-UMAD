@@ -1,13 +1,13 @@
 {
   "carimbo": {
-    "commit": "bfa9096",
+    "commit": "21e7211",
     "python": "3.12.16",
     "mne": "1.12.1",
     "nilearn": "0.14.1",
     "numpy": "1.26.4",
     "pandas": "3.0.6"
   },
-  "versao_fisio_stroop": "nirs_pipeline_fisio_stroop_v0.1",
+  "versao_fisio_stroop": "nirs_pipeline_fisio_stroop_v0.2",
   "especificacao": "F-DM.39A/39B.3 (3.b1 atualizado) para a prepara\u00e7\u00e3o; GSR: grelha uniforme + resample_poly kaiser 5.0; HR: \u00faltima observa\u00e7\u00e3o",
   "baseline_s": [
     -1.0,
