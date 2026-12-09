@@ -86,3 +86,19 @@ def figura_curvas_grupo(cg, roi, cromoforo="hbo", cores=None, janela=(5.0, 15.0)
     fig.suptitle(titulo or f"{roi}, {cromoforo.upper()}")
     fig.tight_layout()
     return fig
+
+def curva_hbd(cp):
+    """HbD = HbO - HbR por participante, ROI, condicao e instante (so onde existem ambos os cromoforos)."""
+    d = cp[cp["cromoforo"].isin(["hbo", "hbr"]) & cp["condicao"].isin(["Congruente", "Incongruente"])]
+    p = d.pivot_table(index=["sujeito", "roi", "condicao", "t_s"], columns="cromoforo", values="media_uM").dropna().reset_index()
+    p["cromoforo"] = "hbd"
+    p["media_uM"] = p["hbo"] - p["hbr"]
+    return p[["sujeito", "roi", "cromoforo", "condicao", "t_s", "media_uM"]]
+
+
+def correlacao_hbo_hbr(cp):
+    """Correlacao temporal HbO x HbR por participante, ROI e condicao (esperada negativa)."""
+    d = cp[cp["condicao"].isin(["Congruente", "Incongruente"])].pivot_table(
+        index=["sujeito", "roi", "condicao", "t_s"], columns="cromoforo", values="media_uM").dropna().reset_index()
+    linhas = [(*k, x["hbo"].corr(x["hbr"])) for k, x in d.groupby(["roi", "condicao", "sujeito"])]
+    return pd.DataFrame(linhas, columns=["roi", "condicao", "sujeito", "r"])
