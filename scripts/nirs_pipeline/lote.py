@@ -29,7 +29,7 @@ MIN_TENTATIVAS_DM = 8
 TRIGGERS_DM = {"100": 1, "110": 10, "120": 10, "130": 10, "150": 10, "160": 1}
 TRIGGERS_STROOP = {"1": 5, "2": 5}
 MAX_INTERVALO_DERIVA_S = 50.0
-
+LIMIAR_ACF_SUSPEITO = 0.30
 
 
 def marca_tempo():
@@ -479,6 +479,8 @@ def consolidar(pasta, tarefa):
         if nome in tabelas:
             t = tabelas[nome]
             t["ajuste_valido"] = t["cov_ok"].astype(bool) & t["ar_estacionario"].eq(True)
+            t["ajuste_suspeito"] = t["pico_abs_acf_ate_20s"] > LIMIAR_ACF_SUSPEITO
+            t["ajuste_utilizavel"] = t["ajuste_valido"] & ~t["ajuste_suspeito"]
     return tabelas
 
 
