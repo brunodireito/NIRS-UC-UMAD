@@ -121,3 +121,10 @@ da especificação v1.9 (2026-11-30) sobre o regressor de decisão.
 - 5 runs (piloto e sub-015 run 1), 196 canais, GLM v02 AR40: maior relSE 0,0020 (decisao_rt, sub-002 run 2, S8_D7 HbR), 0,0015 na decisão, 0,0002 no vídeo e 3e-6 na omissão. Mediana das diferenças absolutas de 1e-8 a 7e-6 µM.
 - As diferenças maiores concentram-se no sub-002 run 2, em canais HbR fora das ROI (S8_D6 e S8_D7); causa não identificada, compatível com sensibilidade numérica da estimação AR40. Sem efeito sobre as inferências.
 - Aceite. A comparação repete-se nas 102 runs no lote completo com o mesmo critério.
+
+## 2026-12-09 — Lote Stroop completo (nirs_pipeline_lote_v0.1): anomalias detetadas
+- 102 runs; fNIRS (GLM e épocas), HR e GSR por bloco e sensibilidade GSRz+HRz (98 runs). Conjunto de tabelas oficial: o gerado após o passo seguinte (substitui o de 20261209_083934).
+- sub-050 run 1: gravação começa 3,7 s antes do bloco 1; épocas com tmin = -1 s (só baseline -1 a 0 s; sem sensibilidade de -5 a 0 s para essa run). GLM normal.
+- Regra a priori de validade do ajuste (cega ao grupo): válido se cov_ok e ar_estacionario; os inválidos saem da agregação por ROI, por canal e run, sem excluir a run. Coluna ajuste_valido nas tabelas do GLM e da sensibilidade.
+- sub-036 run 2: S6_D4 HbR e S6_D6 HbR (frontopolar direito) com AR não estacionário e ACF residual elevada (pico até 0,82); HbO dos mesmos pares válido.
+- SpO2 anormal em sub-005 run 2 e sub-041 run 1: só informativo (sinal não usado).

@@ -252,6 +252,25 @@ def variantes_stroop():
 
 
 
+def _epocas_stroop_blocos(raw, esperado=5):
+    """Epocas por bloco; se a gravacao comeca menos de 5 s antes do 1.o bloco, repete com tmin = -1 s."""
+    try:
+        return epochs_stroop.epocas_blocos(raw, esperado), epochs_stroop.TMIN_S
+    except RuntimeError:
+        import mne
+        ev, ev_id = mne.events_from_annotations(raw, event_id={"1": 1, "2": 2}, verbose=False)
+        ep = mne.Epochs(raw, ev, event_id=ev_id, tmin=-1.0, tmax=epochs_stroop.TMAX_S, baseline=None, picks=raw.ch_names,
+                        preload=True, reject=None, flat=None, detrend=None, proj=False, reject_by_annotation=True,
+                        event_repeated="error", verbose=False)
+        cod = ep.events[:, 2]
+        perdidas = sum(len(x) > 0 for x in ep.drop_log)
+        if perdidas or int((cod == 1).sum()) != esperado or int((cod == 2).sum()) != esperado:
+            raise RuntimeError(f"Epocas fora do esperado mesmo com tmin=-1 s: {int((cod == 1).sum())} congruentes, "
+                               f"{int((cod == 2).sum())} incongruentes, {perdidas} perdidas.")
+        return ep, -1.0
+
+
+
 def processar_stroop(sujeito, run, reg, raiz, com_sens=True):
     saida, info = {}, _info("Stroop", sujeito, run, reg)
     glm_on, ep_on = info["reg_fnirs_glm"] != "excluir", info["reg_fnirs_epocas"] != "excluir"
@@ -291,10 +310,14 @@ def processar_stroop(sujeito, run, reg, raiz, com_sens=True):
                 _flag_fits(info, resumo)
         if ep_on:
             def _ep():
-                ep = epochs_stroop.epocas_blocos(pre["long_f"])
-                a = epochs_stroop.media_janela(ep).assign(baseline="-1_0")
-                b = epochs_stroop.media_janela(ep, baseline=epochs_stroop.BASELINE_SENS_S).assign(baseline="-5_0")
-                return pd.concat([a, b], ignore_index=True)
+                ep, tmin = _epocas_stroop_blocos(pre["long_f"])
+                info["epocas_tmin_s"] = tmin
+                partes = [epochs_stroop.media_janela(ep).assign(baseline="-1_0")]
+                if tmin <= epochs_stroop.BASELINE_SENS_S[0]:
+                    partes.append(epochs_stroop.media_janela(ep, baseline=epochs_stroop.BASELINE_SENS_S).assign(baseline="-5_0"))
+                else:
+                    info["anomalias_auto"].append("epocas_sem_baseline_-5_0")
+                return pd.concat(partes, ignore_index=True)
             e = _tentar(info, "epocas", _ep)
             if e is not None:
                 saida["epocas"] = _ident(e, "Stroop", sujeito, run)
@@ -450,8 +473,13 @@ def correr(tarefa, runs, reg, raiz, pasta, carimbo, refazer=False, **kw):
 def consolidar(pasta, tarefa):
     dirs = sorted(d for d in (Path(pasta) / tarefa).glob("sub-*") if (d / "OK").exists())
     nomes = sorted({f.stem for d in dirs for f in d.glob("*.csv")})
-    return {n: pd.concat([pd.read_csv(d / f"{n}.csv", encoding="utf-8-sig") for d in dirs if (d / f"{n}.csv").exists()], ignore_index=True)
-            for n in nomes}
+    tabelas = {n: pd.concat([pd.read_csv(d / f"{n}.csv", encoding="utf-8-sig") for d in dirs if (d / f"{n}.csv").exists()], ignore_index=True)
+               for n in nomes}
+    for nome in ("glm_fits", "sens_fits"):
+        if nome in tabelas:
+            t = tabelas[nome]
+            t["ajuste_valido"] = t["cov_ok"].astype(bool) & t["ar_estacionario"].eq(True)
+    return tabelas
 
 
 
