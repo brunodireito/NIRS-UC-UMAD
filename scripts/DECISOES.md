@@ -142,3 +142,10 @@ Estado: fixado antes de qualquer saída com rótulos de grupo. Adapta o plano v2
 - Sensibilidades: HRF Glover; deriva 0,01 Hz; GSRz+HRz; excluir os 6 de "outras coletivas" no contraste A vs C; AB vs C.
 - Nenhuma ROI, janela, variante ou limiar muda depois de ver resultados por grupo; qualquer alteração fica registada com data, motivo e versão.
 
+## 2026-12-09 — Mapas por canal (exploratório) A vs C (Stroop)
+Estado: fixado antes de abrir os mapas com o pipeline novo. Rastreio exploratório; não substitui a análise primária por ROI.
+- Dados: betas do GLM (SPM, deriva 0,005 Hz), só ajustes utilizáveis; um valor por participante e canal = média das runs utilizáveis; HbO principal e HbR complementar; desfechos Congruente, Incongruente e contraste Incongruente − Congruente.
+- Teste: t de Welch bilateral, A (n = 28) vs C (n = 23), por canal (20 canais longos); mínimo de 10 participantes por grupo, abaixo disso a célula fica sem teste.
+- Correção: FDR de Benjamini–Hochberg entre os 20 canais, separadamente por desfecho e cromóforo; Holm reportado em paralelo. Sem covariáveis (idade e sexo entram só no modelo misto por ROI).
+- Reportar sempre a diferença A − C com IC 95% e g de Hedges, não só p.
+- Os mapas por canal não entram nos testes confirmatórios.
