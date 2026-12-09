@@ -106,3 +106,18 @@ da especificação v1.9 (2026-11-30) sobre o regressor de decisão.
 - sub-042: HR falha na run 1 das duas tarefas; PPG intacto. sub-047 Stroop run 1: 511 durante 2,7 s a ~185 s, entre blocos, sem falha no final no SNIRF (nota de recolha por confirmar contra o WINGS). sub-015 DM run 1: NIRS interrompido (362 s); GLM e épocas só com as 6 tentativas completas; comportamento com as 10. sub-024 Stroop run 1: sem marcadores e sem .tri (única run sem .tri em 204); excluir fNIRS e fisiologia, sem reconstrução.
 - Ficam sem efeito os scripts em lote antigos com listas de exclusão por participante (SUJEITOS_SEM_HR).
 - Registo: registo/registo_anomalias.csv (19 linhas), gerado pelo notebook 36.
+- Substitui a nota de 2026-12-03 sobre o sub-024 (reconstrução como sensibilidade): sem .tri e sem referência independente de relógio, a reconstrução não é possível; a run 1 do Stroop fica excluída de fNIRS e fisiologia.
+- Verificação com physio v0.2 e physio_stroop v0.2: o piloto reproduz-se. Notebook 22: n = 10 por fase e sinal, mesmas médias e DP. Notebook 32: 40/40 blocos válidos, mesmas médias e diferenças entre condições.
+
+## 2026-12-09 — Conferência das notas de recolha e lote Stroop (teste no piloto)
+- HR no ficheiro WINGS vs auxiliares do SNIRF: sub-047 Stroop run 1 tem 2,7 s de HR inválido (185,2 a 187,9 s) e os últimos 30 s válidos; a nota de recolha "falhou no final" não se confirma. sub-042 Stroop run 1: sem HR válido entre 127,6 s e o fim (224,8 s), 91,8% inválido; run 2: lacuna de 26 s (128,0 a 154,3 s). Ambos coincidem com o SNIRF.
+- sub-042: HR em falha ou parcial em 3 de 4 runs (DM run 1 e Stroop run 1 em falha, Stroop run 2 parcial; DM run 2 ok). PPG com pico cardíaco claro em todas as runs (razão cardíaca ≥ 3365): falha do HR calculado pelo dispositivo, não do PPG em bruto. SpO2 com mínimo de 73% nas runs 1. Entra na sensibilidade GSRz+HRz só o DM run 2.
+- sub-015: HR parcial no DM run 1 e run 2 (lacunas de 61 s e 69 s) e no Stroop run 1 (25 s); Stroop run 2 ok. SpO2 anormal no DM run 1 (mínimo 59%). Entra na sensibilidade GSRz+HRz só o Stroop run 2.
+- O critério do PPG (razão cardíaca ≥ 10) não discrimina (mínimo observado 3365). PPG e SpO2 ficam só inventariados.
+- Lote Stroop (nirs_pipeline_lote_v0.1), teste no piloto: 4 runs, 0 falhas, 0 anomalias sem registo; pares maus 9/6/8/8, longos válidos 19/19/20/20, curtos válidos 0/3/0/0, 40/40 blocos fisiológicos válidos, ajustes válidos. Variantes do GLM: SPM com deriva 0,005 Hz (primário), Glover 0,005 Hz e SPM 0,01 Hz.
+
+## 2026-12-09 — Lote DM com os módulos: teste de regressão contra o lote de 2026-12-03 (F-DM.75)
+- Critério fixado antes de ver os resultados: diferença máxima de cada beta inferior a 1% do erro-padrão do legado (relSE < 0,01).
+- 5 runs (piloto e sub-015 run 1), 196 canais, GLM v02 AR40: maior relSE 0,0020 (decisao_rt, sub-002 run 2, S8_D7 HbR), 0,0015 na decisão, 0,0002 no vídeo e 3e-6 na omissão. Mediana das diferenças absolutas de 1e-8 a 7e-6 µM.
+- As diferenças maiores concentram-se no sub-002 run 2, em canais HbR fora das ROI (S8_D6 e S8_D7); causa não identificada, compatível com sensibilidade numérica da estimação AR40. Sem efeito sobre as inferências.
+- Aceite. A comparação repete-se nas 102 runs no lote completo com o mesmo critério.
