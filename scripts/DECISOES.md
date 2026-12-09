@@ -149,3 +149,18 @@ Estado: fixado antes de abrir os mapas com o pipeline novo. Rastreio exploratór
 - Correção: FDR de Benjamini–Hochberg entre os 20 canais, separadamente por desfecho e cromóforo; Holm reportado em paralelo. Sem covariáveis (idade e sexo entram só no modelo misto por ROI).
 - Reportar sempre a diferença A − C com IC 95% e g de Hedges, não só p.
 - Os mapas por canal não entram nos testes confirmatórios.
+
+## 2026-12-09 — Mapas por canal A vs C (Decision Making), exploratório
+Estado: fixado antes de abrir os grupos do lote DM. Segue o plano de análise v1.8; não substitui a análise primária por ROI (DLPFC bilateral, fase de decisão).
+- Dados: betas do GLM (SPM, deriva 0,005 Hz), só ajustes utilizáveis; um valor por participante e canal = média das runs utilizáveis; desfechos Vídeo e Decisão, estimados separadamente; HbO principal, HbR e HbD (HbO − HbR) complementares.
+- Teste: Welch bilateral, A (n = 28) vs C (n = 23), 20 canais longos; mínimo de 10 participantes por grupo; FDR de Benjamini–Hochberg entre os 20 canais, família própria por fase e cromóforo; sem covariáveis.
+- Runs incompletas: sub-015 run 1 e sub-012 run 2 incluídas como no plano; sensibilidade sem elas.
+- Reportar diferença A − C com IC 95% e g de Hedges.
+
+## 2026-12-09 — Lote DM (102 runs) fechado
+- Código: commit eb73657, sem alterações por gravar. Versões: lote nirs_pipeline_lote_v0.1, preprocess nirs_pipeline_v1.1_spec_dm_v2.0, GLM nirs_pipeline_glm_v1.0_dm_v02.
+- 102/102 runs concluídas em 27,1 min; nenhuma run com erro; nenhuma anomalia sem registo.
+- Comparação com o lote de 2026-12-03: 3918 ajustes comparados, sem ajustes só no novo ou só no legado. Diferença máxima absoluta dos betas: decisão 1,0e-3 µM, decisão com RT 2,4e-3 µM, vídeo 2,9e-5 µM, omissão 5e-6 µM. relSE máximo 0,0021 (decisão com RT), abaixo do critério de 0,01.
+- Fluxos incluir/parcial/excluir: fnirs_glm 101/1/0; fnirs_epocas 101/1/0; comportamento 102/0/0; fisio_gsr 101/1/0; fisio_hr 95/6/1; sens_gsr_hr 95/0/7.
+- Ficheiros: lote_dm_*_20261209_201421 em 08_Processamento_DM_N51/checkpoints.
+
