@@ -227,3 +227,23 @@ def figura_cabeca_2d(tab, caminho_probe, titulo, unidade="µM", vista="frontal",
             "t column: two-tailed Welch, unadjusted; * p < .05 uncorrected; † q < .05 (BH-FDR across channels). Colour in columns A and C does not indicate significance.")
     fig.text(0.5, -0.01, nota, ha="center", va="top", fontsize=7.5)
     return fig
+
+
+# ---------------------------------------------------------------- montagem 2D (leitura da geometria e gravação)
+def carregar_montagem(caminho):
+    """Lê o probeInfo.json (coordenadas 2D) e devolve fontes, detetores e canais longos."""
+    import json
+    from pathlib import Path
+    p = json.loads(Path(caminho).read_text(encoding="utf-8-sig"))["probeInfo"]["probes"]
+    s2 = np.array(p["coords_s2"], dtype=float)
+    d2 = np.array(p["coords_d2"], dtype=float)
+    curtos = {tuple(x) for x in p["sdd_pairs"]}
+    canais = [{"par": f"S{s}_D{d}", "curto": (s, d) in curtos, "xs": s2[s - 1], "xd": d2[d - 1]} for s, d in p["index_c"]]
+    longos_d = [i for i, lab in enumerate(p["labels_d"]) if lab]
+    return {"s2": s2, "d2": d2, "canais": canais, "labels_s": p["labels_s"], "labels_d": p["labels_d"], "longos_d": longos_d}
+
+
+def guardar_figura(fig, base, dpi=300):
+    """Grava PNG (dpi) e PDF vetorial com o mesmo nome base (sem extensão)."""
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{base}.{ext}", dpi=dpi, bbox_inches="tight")
