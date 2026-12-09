@@ -144,3 +144,86 @@ def figura_mapa(tab, titulo, unidade="µM", alpha=0.05, cmap_beta="RdBu_r", cmap
              "Rastreio exploratório sem covariáveis; a cor das colunas A e C não indica significância.",
              ha="center", va="top", fontsize=8)
     return fig
+
+
+# ---------------------------------------------------------------- mapa da cabeça em vista superior (A | C | t)
+def figura_cabeca_2d(tab, caminho_probe, titulo, unidade="µM", vista="frontal", idioma="pt", alpha=0.05,
+                     cmap_beta="RdBu_r", cmap_t="PRGn", valores=True, figsize=None):
+    """Vista superior esquemática: círculos no ponto médio de cada canal longo; colunas A, C e t bilateral (A − C).
+    vista = 'frontal' (zoom na montagem) ou 'completa' (cabeça inteira). Sem interpolação entre canais."""
+    import matplotlib.pyplot as plt
+    import matplotlib.patheffects as pe
+    from matplotlib import cm, colors
+    from matplotlib.patches import Circle, Ellipse, Polygon
+    L, R = ("E", "D") if idioma == "pt" else ("L", "R")
+    mont = carregar_montagem(caminho_probe)
+    pos = {c["par"]: (c["xs"] + c["xd"]) / 2 for c in mont["canais"] if not c["curto"]}
+    tab = tab.set_index("par")
+    med = tab[["media_A", "media_C"]].to_numpy(float)
+    vb = np.nanmax(np.abs(med)) if np.isfinite(med).any() else 1.0
+    tv = tab["t"].to_numpy(float)
+    vt = np.nanmax(np.abs(tv)) if np.isfinite(tv).any() else 1.0
+    vt = max(np.ceil(vt * 2) / 2, 0.5)
+    nb, nt = colors.Normalize(-vb, vb), colors.Normalize(-vt, vt)
+    cb_, ct_ = plt.get_cmap(cmap_beta).copy(), plt.get_cmap(cmap_t).copy()
+    raio_cab = 9.75
+    if vista == "frontal":
+        xlim, ylim, figsize = (-6.9, 6.9), (2.2, 11.6), figsize or (13, 6.4)
+    else:
+        xlim, ylim, figsize = (-11.4, 11.4), (-11.2, 12.2), figsize or (13, 6.4)
+    fig, axs = plt.subplots(1, 3, figsize=figsize, layout="constrained")
+    halo = [pe.withStroke(linewidth=1.6, foreground="white")]
+    rc_ = 0.52
+    nomes_col = ["Atletas coletivos (A)" if idioma == "pt" else "Collective-sport athletes (A)",
+                 "Atualmente não federados (C)" if idioma == "pt" else "Currently non-federated (C)",
+                 "Teste t bilateral, A vs C" if idioma == "pt" else "Two-tailed t-test, A vs C"]
+    for k, ax in enumerate(axs):
+        ax.add_patch(Circle((0, 0), raio_cab, facecolor="#f7f7f7", edgecolor="0.35", lw=1.4, zorder=0))
+        ax.add_patch(Polygon([(-1.1, raio_cab - 0.05), (0, raio_cab + 1.15), (1.1, raio_cab - 0.05)], closed=False,
+                             facecolor="white", edgecolor="0.35", lw=1.4, zorder=0))
+        if vista == "completa":
+            for sx in (-1, 1):
+                ax.add_patch(Ellipse((sx * (raio_cab + 0.5), 0), 1.2, 3.6, facecolor="white", edgecolor="0.35", lw=1.2, zorder=0))
+            ax.text(-(raio_cab + 2.2), 0, L, fontsize=9, fontweight="bold", ha="center", va="center")
+            ax.text(raio_cab + 2.2, 0, R, fontsize=9, fontweight="bold", ha="center", va="center")
+        else:
+            ax.text(xlim[0] + 0.2, ylim[0] + 0.3, L, fontsize=10, fontweight="bold", ha="left", va="bottom")
+            ax.text(xlim[1] - 0.2, ylim[0] + 0.3, R, fontsize=10, fontweight="bold", ha="right", va="bottom")
+        ax.text(0, raio_cab + 1.5, "Anterior", fontsize=8, ha="center", va="bottom")
+        ax.set_title(nomes_col[k], fontsize=11, pad=8)
+        for par, (x, y) in pos.items():
+            r = tab.loc[par] if par in tab.index else None
+            if k < 2:
+                v = np.nan if r is None else r["media_A" if k == 0 else "media_C"]
+                n = 0 if r is None else int(r["n_A" if k == 0 else "n_C"])
+                cor = "0.85" if not np.isfinite(v) else cb_(nb(v))
+                txt_in = "" if not np.isfinite(v) else f"{v:.2f}"
+                abaixo = f"n={n}"
+            else:
+                v = np.nan if r is None else r["t"]
+                cor = "0.85" if not np.isfinite(v) else ct_(nt(v))
+                marca = ""
+                if r is not None and np.isfinite(v):
+                    marca = "†" if r["p_fdr_bh"] < alpha else ("*" if r["p"] < alpha else "")
+                txt_in = "" if not np.isfinite(v) else f"{v:.1f}"
+                abaixo = "n < mín." if (r is None or not np.isfinite(v)) else f"p={r['p']:.3f}{marca}"
+            ax.add_patch(Circle((x, y), rc_, facecolor=cor, edgecolor="0.25", lw=0.9, zorder=3))
+            if valores and txt_in:
+                ax.text(x, y, txt_in, fontsize=5.2, ha="center", va="center", zorder=5, path_effects=halo)
+            ax.text(x, y + rc_ + 0.12, par.replace("_", "-"), fontsize=5, ha="center", va="bottom", zorder=5)
+            ax.text(x, y - rc_ - 0.12, abaixo, fontsize=4.8, ha="center", va="top", zorder=5)
+        ax.set_xlim(*xlim); ax.set_ylim(*ylim); ax.set_aspect("equal"); ax.axis("off")
+    cbar_b = fig.colorbar(cm.ScalarMappable(norm=nb, cmap=cb_), ax=axs[:2], orientation="horizontal", fraction=0.05, pad=0.02, aspect=45)
+    cbar_b.set_label(f"Média do beta HbO ({unidade})" if idioma == "pt" else f"Mean HbO beta ({unidade})", fontsize=9)
+    cbar_t = fig.colorbar(cm.ScalarMappable(norm=nt, cmap=ct_), ax=axs[2], orientation="horizontal", fraction=0.05, pad=0.02, aspect=22)
+    cbar_t.set_label("t (A − C; positivo: A > C)" if idioma == "pt" else "t (A − C; positive: A > C)", fontsize=9)
+    fig.suptitle(titulo, fontsize=14, fontweight="bold")
+    nota = ("Vista superior esquemática; E/D = esquerda/direita do participante. Posições 2D da montagem ICBM152; não representa reconstrução cortical.\n"
+            "Círculos: beta médio por canal (média das runs utilizáveis por participante); cinzento: sem dados ou n < 10 por grupo. Sem interpolação entre canais.\n"
+            "Coluna t: Welch bilateral sem covariáveis; * p < 0,05 não corrigido; † q < 0,05 (FDR-BH entre canais). Cor das colunas A e C não indica significância."
+            if idioma == "pt" else
+            "Schematic top view; L/R = participant's left/right. 2D positions of the ICBM152 montage; not a cortical reconstruction.\n"
+            "Circles: mean beta per channel (mean of usable runs per participant); grey: no data or n < 10 per group. No interpolation between channels.\n"
+            "t column: two-tailed Welch, unadjusted; * p < .05 uncorrected; † q < .05 (BH-FDR across channels). Colour in columns A and C does not indicate significance.")
+    fig.text(0.5, -0.01, nota, ha="center", va="top", fontsize=7.5)
+    return fig
