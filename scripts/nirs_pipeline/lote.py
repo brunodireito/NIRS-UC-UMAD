@@ -600,3 +600,71 @@ def verificar_wings_hr(sujeito, tarefa, run, raiz, cauda_s=30.0):
             f"HR_frac_invalida_ultimos_{int(cauda_s)}s": float(1 - validos[fim].mean()), "ultimo_HR_valido_s": ult,
             "s_sem_HR_valido_no_fim": float(t[-1] - ult) if np.isfinite(ult) else np.nan,
             "primeira_invalida_s": float(t[inv[0]]) if inv.size else np.nan, "ultima_invalida_s": float(t[inv[-1]]) if inv.size else np.nan}
+
+# ---------------------------------------------------------------- curvas e betas por ROI (cegos ao grupo)
+def canais_utilizaveis(glm_fits, variante="spm_0.005"):
+    g = glm_fits[(glm_fits["variante"] == variante) & glm_fits["ajuste_utilizavel"]]
+    return {(s, int(r)): set(x["canal"]) for (s, r), x in g.groupby(["sujeito", "run"])}
+
+
+
+def curvas_roi_stroop(long_f, canais_ok, baseline=None):
+    """Curva media por bloco e condicao (uM), por ROI e cromoforo; so canais utilizaveis; ROI valida com o minimo de pares."""
+    baseline = baseline or epochs_stroop.BASELINE_S
+    raw = long_f.copy().pick([c for c in long_f.ch_names if c in canais_ok])
+    ep, tmin = _epocas_stroop_blocos(raw)
+    e = ep.copy().apply_baseline(baseline, verbose=False)
+    X = e.get_data() * 1e6
+    cod = e.events[:, 2]
+    tipos = np.array(e.get_channel_types())
+    pares = np.array([n.split()[0] for n in e.ch_names])
+    partes = []
+    for roi, lista in rois.ROIS.items():
+        for crom in ("hbo", "hbr"):
+            sel = np.isin(pares, lista) & (tipos == crom)
+            if int(sel.sum()) < rois.MIN_VALIDOS[roi]:
+                continue
+            for c, nome in epochs_stroop.CONDICOES.items():
+                por_bloco = X[cod == c][:, sel, :].mean(axis=1)
+                partes.append(pd.DataFrame({"roi": roi, "cromoforo": crom, "condicao": nome, "t_s": e.times,
+                                            "media_uM": por_bloco.mean(axis=0), "n_blocos": int(por_bloco.shape[0]),
+                                            "n_canais": int(sel.sum()), "tmin_s": tmin}))
+    if not partes:
+        raise RuntimeError("nenhuma ROI valida nesta run")
+    return pd.concat(partes, ignore_index=True)
+
+
+
+def curvas_stroop_lote(runs, reg, raiz, pasta, glm_fits, carimbo, refazer=False):
+    ok = canais_utilizaveis(glm_fits)
+    falhas = []
+    for n, (s, r) in enumerate(runs, 1):
+        p = pasta_run(Path(pasta) / "curvas", "Stroop", s, r)
+        if (p / "OK").exists() and not refazer:
+            continue
+        if registo.estado(reg, "Stroop", s, r, "fnirs_epocas") == "excluir" or (s, int(r)) not in ok:
+            print(f"{n}/{len(runs)} {s} run {r}: sem curvas (excluida ou sem canais utilizaveis)")
+            continue
+        try:
+            pre = preprocess.preprocessar_run(qc_sci.localizar_snirf(raiz, s, "Stroop", r))
+            c = curvas_roi_stroop(pre["long_f"], ok[(s, int(r))])
+            gravar_run(p, {"curvas": _ident(c, "Stroop", s, r)}, carimbo)
+            print(f"{n}/{len(runs)} {s} run {r}: curvas gravadas")
+        except Exception as e:
+            falhas.append({"tarefa": "Stroop", "sujeito": s, "run": r, "erro": f"{type(e).__name__}: {str(e)[:300]}"})
+            print(f"{n}/{len(runs)} {s} run {r}: FALHOU - {falhas[-1]['erro'][:120]}")
+    return pd.DataFrame(falhas, columns=["tarefa", "sujeito", "run", "erro"])
+
+
+
+def betas_roi(fits, coluna="contraste_Incongruente_menos_Congruente_uM", variante="spm_0.005", cromoforo="hbo"):
+    """Beta medio por ROI e run (media simples dos canais utilizaveis; ROI valida com o minimo de pares)."""
+    g = fits[(fits["variante"] == variante) & fits["ajuste_utilizavel"] & (fits["cromoforo"] == cromoforo)].copy()
+    g["par"] = g["canal"].str.split().str[0]
+    partes = []
+    for roi, lista in rois.ROIS.items():
+        r = g[g["par"].isin(lista)].groupby(["sujeito", "run"], as_index=False).agg(beta=(coluna, "mean"), n_canais=("canal", "nunique"))
+        r = r[r["n_canais"] >= rois.MIN_VALIDOS[roi]]
+        r.insert(2, "roi", roi)
+        partes.append(r)
+    return pd.concat(partes, ignore_index=True)

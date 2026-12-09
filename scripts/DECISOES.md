@@ -128,3 +128,17 @@ da especificação v1.9 (2026-11-30) sobre o regressor de decisão.
 - Regra a priori de validade do ajuste (cega ao grupo): válido se cov_ok e ar_estacionario; os inválidos saem da agregação por ROI, por canal e run, sem excluir a run. Coluna ajuste_valido nas tabelas do GLM e da sensibilidade.
 - sub-036 run 2: S6_D4 HbR e S6_D6 HbR (frontopolar direito) com AR não estacionário e ACF residual elevada (pico até 0,82); HbO dos mesmos pares válido.
 - SpO2 anormal em sub-005 run 2 e sub-041 run 1: só informativo (sinal não usado).
+
+- Lote Stroop final: ajustes excluídos por variante (de 3874): spm_0.005 15 (0,39%), glover_0.005 17, spm_0.01 15; 47 ajustes no total, em 4 runs (sub-007 run 2: 13 canais e 37 ajustes; sub-036 run 2: 3 canais; sub-036 run 1 e sub-051 run 2: 1 canal cada). Nenhuma run perde a validade da ROI por esta regra. Conjunto de tabelas oficial: o gravado após esta regra (substitui 20261209_083934 e 20261209_131651).
+
+## 2026-12-09 — Plano a priori da comparação de grupos (Stroop): proposta a confirmar
+Estado: fixado antes de qualquer saída com rótulos de grupo. Adapta o plano v2.0 do DM.
+- Grupos: A (n = 28, federados em modalidades coletivas) vs C (n = 23, não federados). Exploratório, família própria: AB (n = 22) vs C.
+- Unidade de análise: participante; runs 1 e 2 com pesos iguais; um participante com uma só run válida contribui com essa (dados em falta tratados como aleatórios).
+- Desfecho primário: contraste Incongruente − Congruente em HbO, GLM variante SPM com deriva 0,005 Hz, só ajustes utilizáveis. ROI DLPFC esquerdo (S1_D2, S3_D2, S4_D2) e direito (S4_D5, S6_D5, S7_D5); ROI válida com pelo menos 2 canais utilizáveis; valor da ROI = média simples dos canais utilizáveis. Co-primários: esquerdo e direito, correção de Holm (m = 2).
+- Modelo: misto linear, beta ~ grupo × hemisfério (codificação soma) + run + idade + sexo, com efeito aleatório de participante; mesmo modelo do DM sem a covariável de RT. Reportar efeito de grupo com IC 95% e tamanho de efeito.
+- Secundários (FDR de Benjamini–Hochberg): ROI frontopolar e IFG; HbR; beta de cada condição; médias de janela por bloco (5 a 15 s, baseline −1 a 0 s); HR e GSR por bloco; comportamento.
+- Curvas: média dos canais utilizáveis da ROI, por bloco, baseline −1 a 0 s; média entre blocos e runs, depois entre participantes (± erro-padrão). Descritivas, sem testes ponto a ponto; a inferência é a do GLM.
+- Sensibilidades: HRF Glover; deriva 0,01 Hz; GSRz+HRz; excluir os 6 de "outras coletivas" no contraste A vs C; AB vs C.
+- Nenhuma ROI, janela, variante ou limiar muda depois de ver resultados por grupo; qualquer alteração fica registada com data, motivo e versão.
+
