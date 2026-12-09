@@ -12,14 +12,27 @@ def _chave_par(par):
     return tuple(int(x[1:]) for x in par.split("_"))
 
 
-def beta_canal_participante(fits, coluna, variante="spm_0.005", cromoforo="hbo"):
-    """Beta por participante e canal: média das runs com ajuste utilizável."""
+def beta_canal_participante(fits, coluna, variante="spm_0.005", cromoforo="hbo", fase=None):
+    """Beta por participante e canal: média das runs com ajuste utilizável (fase opcional, formato longo)."""
     if coluna not in fits.columns:
         raise KeyError(f"coluna {coluna!r} inexistente; colunas: {list(fits.columns)}")
     g = fits[(fits["variante"] == variante) & fits["ajuste_utilizavel"] & (fits["cromoforo"] == cromoforo)].copy()
+    if fase is not None:
+        g = g[g["fase"] == fase]
     g["par"] = g["canal"].str.split().str[0]
     return g.groupby(["sujeito", "par"], as_index=False).agg(beta=(coluna, "mean"), n_runs=("run", "nunique"))
 
+
+def beta_canal_participante_hbd(fits, coluna, variante="spm_0.005", fase=None):
+    """Beta de HbD (HbO − HbR) por canal e run, só onde ambos os ajustes são utilizáveis; média das runs por participante."""
+    g = fits[(fits["variante"] == variante) & fits["ajuste_utilizavel"] & fits["cromoforo"].isin(["hbo", "hbr"])].copy()
+    if fase is not None:
+        g = g[g["fase"] == fase]
+    g["par"] = g["canal"].str.split().str[0]
+    w = g.pivot_table(index=["sujeito", "run", "par"], columns="cromoforo", values=coluna, aggfunc="mean").dropna(subset=["hbo", "hbr"])
+    w["beta"] = w["hbo"] - w["hbr"]
+    w = w.reset_index()
+    return w.groupby(["sujeito", "par"], as_index=False).agg(beta=("beta", "mean"), n_runs=("run", "nunique"))
 
 def _bh(p):
     p = np.asarray(p, dtype=float)
