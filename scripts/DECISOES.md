@@ -164,3 +164,10 @@ Estado: fixado antes de abrir os grupos do lote DM. Segue o plano de análise v1
 - Fluxos incluir/parcial/excluir: fnirs_glm 101/1/0; fnirs_epocas 101/1/0; comportamento 102/0/0; fisio_gsr 101/1/0; fisio_hr 95/6/1; sens_gsr_hr 95/0/7.
 - Ficheiros: lote_dm_*_20261209_201421 em 08_Processamento_DM_N51/checkpoints.
 
+## 2026-12-10 — Curvas por ROI A vs C (Decision Making), descritivo
+Estado: fixado antes de abrir as curvas por grupo; segue a análise por epochs do plano v1.8, com o mesmo estatuto do GLM.
+- Entrada: sinal filtrado 0,01–0,5 Hz do pipeline do lote DM; só canais com ajuste utilizável na variante v02; ROI válida com o mínimo de pares do estudo (rois.MIN_VALIDOS).
+- Épocas: vídeo alinhado ao marcador 120 (janela de análise 5–15 s) e decisão alinhada ao 130 (janela 3–11 s); baseline de 1 s antes do evento; curva por run = média das tentativas; omissões excluídas da decisão e mantidas no vídeo.
+- Participante = média com pesos iguais das runs; grupo = média ± erro-padrão entre participantes; A (n = 28) vs C (n = 23).
+- Descritivo: sem testes ponto a ponto; HbO, HbR e HbD (HbO − HbR); ROI DLPFC esquerdo e direito em destaque.
+- Limitações: o baseline da decisão é o último segundo do vídeo (resposta do vídeo ainda ativa); o baseline do vídeo pode conter resposta residual da tentativa anterior.

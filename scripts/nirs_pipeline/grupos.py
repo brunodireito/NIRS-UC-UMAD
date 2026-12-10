@@ -87,18 +87,47 @@ def figura_curvas_grupo(cg, roi, cromoforo="hbo", cores=None, janela=(5.0, 15.0)
     fig.tight_layout()
     return fig
 
-def curva_hbd(cp):
+def curva_hbd(cp, condicoes=None):
     """HbD = HbO - HbR por participante, ROI, condicao e instante (so onde existem ambos os cromoforos)."""
-    d = cp[cp["cromoforo"].isin(["hbo", "hbr"]) & cp["condicao"].isin(["Congruente", "Incongruente"])]
-    p = d.pivot_table(index=["sujeito", "roi", "condicao", "t_s"], columns="cromoforo", values="media_uM").dropna().reset_index()
+    d = cp[cp["cromoforo"].isin(["hbo", "hbr"])]
+    if condicoes is not None:
+        d = d[d["condicao"].isin(condicoes)]
+    p = d.pivot_table(index=["sujeito", "roi", "condicao", "t_s"], columns="cromoforo", values="media_uM").dropna(subset=["hbo", "hbr"]).reset_index()
     p["cromoforo"] = "hbd"
     p["media_uM"] = p["hbo"] - p["hbr"]
     return p[["sujeito", "roi", "cromoforo", "condicao", "t_s", "media_uM"]]
 
 
-def correlacao_hbo_hbr(cp):
+def correlacao_hbo_hbr(cp, condicoes=None):
     """Correlacao temporal HbO x HbR por participante, ROI e condicao (esperada negativa)."""
-    d = cp[cp["condicao"].isin(["Congruente", "Incongruente"])].pivot_table(
-        index=["sujeito", "roi", "condicao", "t_s"], columns="cromoforo", values="media_uM").dropna().reset_index()
+    d = cp if condicoes is None else cp[cp["condicao"].isin(condicoes)]
+    d = d.pivot_table(index=["sujeito", "roi", "condicao", "t_s"], columns="cromoforo", values="media_uM").dropna(subset=["hbo", "hbr"]).reset_index()
     linhas = [(*k, x["hbo"].corr(x["hbr"])) for k, x in d.groupby(["roi", "condicao", "sujeito"])]
     return pd.DataFrame(linhas, columns=["roi", "condicao", "sujeito", "r"])
+
+
+def figura_curvas_fases(cg, roi, cromoforo="hbo", fases=("Visualização", "Decisão"), janelas=None, cores=None, titulo=None):
+    """Curvas medias por grupo (A, C) para as fases do DM; cada fase alinhada ao seu proprio evento (t = 0)."""
+    import matplotlib.pyplot as plt
+    janelas = janelas or {"Visualização": (5.0, 15.0), "Decisão": (3.0, 11.0)}
+    cores = cores or {"A": "tab:red", "C": "tab:blue"}
+    alinhamento = {"Visualização": "início do vídeo", "Decisão": "início do ecrã de decisão"}
+    fig, axs = plt.subplots(1, len(fases), figsize=(5.2 * len(fases), 4), squeeze=False)
+    for ax, fase in zip(axs[0], fases):
+        if fase in janelas:
+            ax.axvspan(*janelas[fase], color="0.93", zorder=0)
+        for gr, cor in cores.items():
+            d = cg[(cg["roi"] == roi) & (cg["cromoforo"] == cromoforo) & (cg["condicao"] == fase) & (cg["grupo"] == gr)].sort_values("t_s")
+            if d.empty:
+                continue
+            ax.plot(d["t_s"], d["media"], color=cor, lw=1.8, label=f"{gr} (n = {int(d['n'].max())})")
+            ax.fill_between(d["t_s"], d["media"] - d["sem"], d["media"] + d["sem"], color=cor, alpha=0.2, lw=0)
+        ax.axhline(0, color="0.5", lw=0.6)
+        ax.axvline(0, color="k", ls="--", lw=0.8)
+        ax.set_title(fase)
+        ax.set_xlabel(f"tempo desde o {alinhamento.get(fase, 'evento')} (s)")
+    axs[0][0].set_ylabel(f"{cromoforo.upper()} (µM), média ± EP entre participantes")
+    axs[0][0].legend(frameon=False)
+    fig.suptitle(titulo or f"{roi}, {cromoforo.upper()}")
+    fig.tight_layout()
+    return fig

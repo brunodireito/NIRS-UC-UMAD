@@ -668,3 +668,59 @@ def betas_roi(fits, coluna="contraste_Incongruente_menos_Congruente_uM", variant
         r.insert(2, "roi", roi)
         partes.append(r)
     return pd.concat(partes, ignore_index=True)
+
+
+# ---------------------------------------------------------------- curvas por ROI do DM (descritivas, cegas ao grupo)
+def curvas_roi_dm(long_f, tri, canais_ok, baseline_s=None):
+    """Curva media por tentativa, fase e ROI (uM). Usa epochs.curvas_roi; so canais utilizaveis; ROI valida com o minimo de pares.
+    Na decisao excluem-se as omissoes; no video mantem-se todas as tentativas."""
+    baseline_s = epochs.BASELINE_S if baseline_s is None else baseline_s
+    raw = long_f.copy().pick([c for c in long_f.ch_names if c in canais_ok])
+    tipos = np.array(raw.get_channel_types())
+    pares = np.array([n.split()[0] for n in raw.ch_names])
+    partes = []
+    for fase in epochs.FASES:
+        for roi, lista in rois.ROIS.items():
+            n_canais = {c: int((np.isin(pares, lista) & (tipos == c)).sum()) for c in ("hbo", "hbr")}
+            if max(n_canais.values()) == 0:
+                continue
+            tempos, saida, omissao = epochs.curvas_roi(raw, tri, fase, lista, baseline_s=baseline_s)
+            usar = ~np.asarray(omissao, dtype=bool) if fase == "decisao" else np.ones(len(omissao), dtype=bool)
+            if not usar.any():
+                continue
+            for crom, dados in saida.items():
+                if n_canais[crom] < rois.MIN_VALIDOS[roi]:
+                    continue
+                partes.append(pd.DataFrame({"fase": fase, "roi": roi, "cromoforo": crom, "t_s": tempos,
+                                            "media_uM": dados[usar].mean(axis=0), "n_tentativas": int(usar.sum()),
+                                            "n_canais": n_canais[crom], "baseline_s": baseline_s}))
+    if not partes:
+        raise RuntimeError("nenhuma ROI valida nesta run")
+    return pd.concat(partes, ignore_index=True)
+
+
+def curvas_dm_lote(runs, reg, raiz, pasta, glm_fits, carimbo, variante="v02", baseline_s=None, refazer=False):
+    ok = canais_utilizaveis(glm_fits, variante)
+    falhas = []
+    for n, (s, r) in enumerate(runs, 1):
+        p = pasta_run(Path(pasta) / "curvas", "DM", s, r)
+        if (p / "OK").exists() and not refazer:
+            continue
+        info = _info("DM", s, r, reg)
+        if info["reg_fnirs_epocas"] == "excluir" or (s, int(r)) not in ok:
+            print(f"{n}/{len(runs)} {s} run {r}: sem curvas (excluida ou sem canais utilizaveis)")
+            continue
+        try:
+            pre = _preproc(qc_sci.localizar_snirf(raiz, s, "DM", r), info)
+            if not pre["resumo"]["run_processavel"]:
+                raise RuntimeError("run nao processavel")
+            tri = glm.tentativas_completas(pre["long_nf"])
+            if len(tri) == 0:
+                raise RuntimeError("sem tentativas completas")
+            c = curvas_roi_dm(pre["long_f"], tri, ok[(s, int(r))], baseline_s)
+            gravar_run(p, {"curvas": _ident(c, "DM", s, r)}, carimbo)
+            print(f"{n}/{len(runs)} {s} run {r}: curvas gravadas ({len(tri)} tentativas)")
+        except Exception as e:
+            falhas.append({"tarefa": "DM", "sujeito": s, "run": r, "erro": f"{type(e).__name__}: {str(e)[:300]}"})
+            print(f"{n}/{len(runs)} {s} run {r}: FALHOU - {falhas[-1]['erro'][:120]}")
+    return pd.DataFrame(falhas, columns=["tarefa", "sujeito", "run", "erro"])
