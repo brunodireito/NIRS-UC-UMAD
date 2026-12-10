@@ -142,3 +142,79 @@ def figura_floresta(tab, titulo, coluna="aj", unidade="µM"):
     ax.set_title(titulo, fontsize=10)
     fig.tight_layout()
     return fig
+
+def figura_heatmap_roi(tab, titulo, nome_A="Grupo A", nome_C="Grupo C", casas=None):
+    """Mapa de calor por ROI (formato do mapa por canal): media A, media C e teste A - C ajustado.
+    tab: linhas de uma combinacao tarefa/desfecho/cromoforo (colunas de teste_roi + corrigir)."""
+    import matplotlib.pyplot as plt
+    from matplotlib import cm, colors
+    from matplotlib.patches import Rectangle
+
+    ordem = ["DLPFC_E", "DLPFC_D", "FP_E", "FP_D", "IFG_E", "IFG_D", None, "DLPFC_bilateral"]
+    t = tab.drop_duplicates("roi").set_index("roi")
+    linhas = [r for r in ordem if r is None or r in t.index]
+    n = len(linhas)
+    pc = "p_aj" if "p_aj" in t.columns and t["p_aj"].notna().any() else "p"
+    tc = "t_aj" if pc == "p_aj" else "t"
+    dc = ("dif_aj", "ic95_aj_inf", "ic95_aj_sup") if pc == "p_aj" else ("dif_A_menos_C", "ic95_inf", "ic95_sup")
+
+    def col(nome):
+        return np.array([t.at[r, nome] if (r is not None and nome in t.columns) else np.nan for r in linhas], float)
+
+    mA, mC, T = col("media_A"), col("media_C"), col(tc)
+    nA, nC = col("n_A"), col("n_C")
+    vb = max(float(np.nanmax(np.abs(np.r_[mA, mC]))), 1e-6)
+    vt = max(float(np.nanmax(np.abs(T))), 1.0) if np.isfinite(T).any() else 1.0
+    casas = casas or (3 if vb < 0.1 else 2)
+    nb, nt = colors.Normalize(-vb, vb), colors.Normalize(-vt, vt)
+    cb, ct = plt.get_cmap("RdBu_r"), plt.get_cmap("PRGn")
+
+    altura = 0.78 * n
+    fig = plt.figure(figsize=(12, altura + 3.2))
+    gs = fig.add_gridspec(3, 3, height_ratios=[altura, 0.45, 0.2], hspace=0.05, wspace=0.03,
+                          left=0.16, right=0.98, top=1 - 0.8 / (altura + 3.2), bottom=1.55 / (altura + 3.2))
+    axs = [fig.add_subplot(gs[0, j]) for j in range(3)]
+    for j, (ax, vals, nome) in enumerate(zip(axs, (mA, mC, T), (nome_A, nome_C, "Diferença A − C\najustada para idade e sexo"))):
+        cmap, norm = (cb, nb) if j < 2 else (ct, nt)
+        for i, r in enumerate(linhas):
+            if r is None:
+                continue
+            v = vals[i]
+            y = n - 1 - i
+            if not np.isfinite(v):
+                ax.add_patch(Rectangle((0, y), 1, 1, fc="0.85", ec="white", lw=1.5))
+                continue
+            ax.add_patch(Rectangle((0, y), 1, 1, fc=cmap(norm(v)), ec="white", lw=1.5))
+            cor = "white" if abs(norm(v) - 0.5) > 0.30 else "black"
+            if j < 2:
+                nn = nA[i] if j == 0 else nC[i]
+                ax.text(0.5, y + 0.5, f"{v:+.{casas}f}\n(n={int(nn)})", ha="center", va="center", fontsize=8, color=cor)
+            else:
+                p, ph = t.at[r, pc], (t.at[r, "p_holm"] if "p_holm" in t.columns else np.nan)
+                marca = "†" if (pd.notna(ph) and ph < 0.05) else ("*" if p < 0.05 else "")
+                h = f"Holm = {ph:.2f}" if pd.notna(ph) else "Holm —"
+                d, lo, hi = (t.at[r, k] for k in dc)
+                ax.text(0.5, y + 0.5, f"t = {v:+.2f}   p = {p:.3f}{marca}\n{h}\nΔ = {d:+.{casas}f} [{lo:+.{casas}f}; {hi:+.{casas}f}]",
+                        ha="center", va="center", fontsize=7.5, color=cor)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, n)
+        ax.set_xticks([])
+        ax.set_xlabel(nome, fontsize=9)
+        ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_visible(False)
+    axs[0].set_yticks([n - 1 - i + 0.5 for i, r in enumerate(linhas) if r is not None])
+    nomes = {"DLPFC_bilateral": "DLPFC bilateral\n(média E + D)"}
+    axs[0].set_yticklabels([nomes.get(r, f"{r}\n{' '.join(rois.ROIS.get(r, []))}") for r in linhas if r is not None], fontsize=7.5)
+    axs[0].tick_params(length=0)
+    axs[0].set_ylabel("ROI (canais)", fontsize=9)
+    cax1, cax2 = fig.add_subplot(gs[2, 0:2]), fig.add_subplot(gs[2, 2])
+    fig.colorbar(cm.ScalarMappable(norm=nb, cmap=cb), cax=cax1, orientation="horizontal").set_label("Média do beta (µM)", fontsize=9)
+    fig.colorbar(cm.ScalarMappable(norm=nt, cmap=ct), cax=cax2, orientation="horizontal").set_label("t (positivo: A > C)", fontsize=9)
+    fig.suptitle(titulo, fontsize=13, fontweight="bold", y=1 - 0.15 / (altura + 3.2))
+    fig.text(0.5, 0.012,
+             "Células A e C: beta médio por participante (ROI = média dos canais utilizáveis por run; média das runs) e n válido | Cinzento: sem dados ou n < mínimo por grupo.\n"
+             "Coluna do teste: t da diferença A − C ajustada para idade e sexo (OLS); Δ em µM com IC 95 %; * p < 0,05 não corrigido; † p Holm < 0,05.\n"
+             "DLPFC bilateral: família confirmatória (Holm entre HbO e HbR). Restantes ROI: família secundária (Holm entre as 6 ROI). A cor das colunas A e C não indica significância.",
+             ha="center", va="bottom", fontsize=7)
+    return fig
