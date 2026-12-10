@@ -171,3 +171,13 @@ Estado: fixado antes de abrir as curvas por grupo; segue a análise por epochs d
 - Participante = média com pesos iguais das runs; grupo = média ± erro-padrão entre participantes; A (n = 28) vs C (n = 23).
 - Descritivo: sem testes ponto a ponto; HbO, HbR e HbD (HbO − HbR); ROI DLPFC esquerdo e direito em destaque.
 - Limitações: o baseline da decisão é o último segundo do vídeo (resposta do vídeo ainda ativa); o baseline do vídeo pode conter resposta residual da tentativa anterior.
+
+## 2026-12-10 — ROI por ROI A vs C (Stroop e Decision Making), betas do GLM
+Estado: registado antes de abrir os resultados por ROI. Decidido depois de os mapas por canal (20 canais) não mostrarem nenhum canal significativo após FDR nas duas tarefas e depois de ver as curvas por ROI do DM. Estas circunstâncias ficam declaradas.
+- Dados: betas do GLM (Stroop SPM 0,005 Hz; DM v02, AR40), só ajustes utilizáveis. ROI de cada run = média dos canais utilizáveis, válida com o mínimo de pares (rois.MIN_VALIDOS); participante = média das runs.
+- ROI: DLPFC, frontopolar e frontal inferior, esquerdo e direito (6), e DLPFC bilateral (média E e D, só quando ambos válidos).
+- Família confirmatória (plano v1.8): DLPFC bilateral, HbO e HbR, A vs C, por fase (DM) ou desfecho (Stroop); Holm com m = 2. A hipótese primária do Stroop (contraste Incongruente − Congruente) está por confirmar com o orientador.
+- Família secundária: as 6 ROI hemisféricas, por fase/desfecho e cromóforo; Holm com m = 6; BH reportado em paralelo.
+- HbD: exploratório, 6 ROI, por fase/desfecho.
+- Modelo: diferença A − C ajustada para idade e sexo (OLS sobre o beta do participante), IC 95 %; Welch não ajustado em paralelo; g de Hedges.
+- Não se escolhem janelas, ROI ou variantes a partir das curvas ou dos resultados. Qualquer alteração fica registada com data e motivo.
