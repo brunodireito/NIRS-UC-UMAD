@@ -224,3 +224,35 @@ Regras (nirs_pipeline_qc_fisio_v0.2, cegas ao grupo; sinalizam, não excluem): H
 Resultado: HR ok em 95 de 102 runs no DM e 98 de 102 no Stroop; GSR ok em todas; SpO2 anormal em 3 (DM) e 2 (Stroop) runs; PPG ok em todas. Participantes com HR fora de "ok": A 4 de 28, C 2 de 23 (descritivo).
 Ocorrências comunicadas: sub-042 (falha de HR nas runs 1 de DM e Stroop; Stroop run 2 parcial), sub-047 (Stroop run 1 reparável, 511 bpm durante ~2,7 s), sub-015 (511 bpm nas runs 1 e 2 do DM e no Stroop run 1).
 Elegibilidade da sensibilidade GSR e FC: DM 95 runs (49 participantes); Stroop 98 runs (97 elegíveis mais 1 reparável; sub-024 run 1 sem fNIRS). Confirmado que a sensibilidade usou estas runs. Registo central: 19 linhas (8 manuais e 11 de auditoria).
+
+## 2026-12-15 — Comportamento e fisiologia A vs C (notebook 49): plano a priori
+Estado: fixado antes de abrir resultados por grupo. Família secundária do plano de 2026-12-09 (HR, GSR e comportamento). Descritivo.
+Fisiologia (tabelas do lote: DM fisio_janelas, Stroop fisio_blocos; physio v0.2, HR inválido = NaN):
+- Valor = média de janela relativa ao baseline de −1 a 0 s (DM: vídeo 5–15 s, decisão 3–11 s; Stroop: 5–15 s). GSR em µS, HR em bpm.
+- Só tentativas ou blocos válidos (DM: valido; Stroop: gsr_valido e hr_valido). Por run, fase ou condição e sinal: mediana das tentativas ou blocos válidos, com mínimo de 3. Participante = média das runs válidas.
+- Desfechos: DM fase (vídeo, decisão) × sinal (GSR, HR) = 4; Stroop (Congruente, Incongruente, Incongruente − Congruente) × sinal = 6. Sem filtro adicional por HR_estado_sens.
+Comportamento (01_Dataset_Demografia_MIQ-3_Comportamentais.xlsx, 51 participantes; sub-024 Stroop run 1 incluído, sem dependência do fNIRS):
+- Acertos (%): média de R1 e R2 (Acc_Perc). TR: média de respostas corretas das duas runs (RT_Medio_Total_seg). Contagens totais como complemento. Por tarefa: 4 desfechos.
+Modelo: diferença A − C ajustada para idade e sexo (OLS), IC 95 %, g de Hedges; Welch em paralelo; medianas e intervalo interquartil por grupo. FDR de Benjamini–Hochberg por família (fisiologia: 10 testes; comportamento: 4).
+Sem janelas, sinais, limiares ou mínimos alternativos depois de ver os resultados por grupo. O efeito de congruência no TR do Stroop fica fora (não há TR por condição nas tabelas do lote nem no Excel).
+
+## 2026-12-15 — Resultados: fisiologia e comportamento A vs C (notebook 49)
+Estado: registo de factos; sem interpretação. Plano de 2026-12-15 ("Comportamento e fisiologia A vs C"). Código commit c35d462; pasta fisio_comportamento_A_vs_C_20261215_120042. A n = 28, C n = 23 em todos os testes.
+Fisiologia (10 testes; BH): nenhum com q < 0,05 (menor q = 0,263). DM vídeo, FC: A − C = −0,78 bpm (IC 95 % −1,49 a −0,07; p = 0,033; g = −0,59). DM vídeo, GSR: +0,137 µS (IC −0,002 a +0,276; p = 0,053; g = 0,56). DM decisão: GSR −0,101 µS (p = 0,133), FC +0,18 bpm (p = 0,536). Stroop: todos os p ≥ 0,38 (contraste GSR p = 0,70; contraste FC p = 0,46).
+Comportamento (4 testes; BH): DM acertos A 55 % [50, 60] vs C 50 % [40, 60], diferença ajustada +7,76 pontos (IC 95 % 1,89 a 13,62; p = 0,0107; q = 0,043; g = 0,64; Welch p = 0,033). DM TR (corretas): −0,099 s (IC −0,333 a +0,136; p = 0,402; q = 0,613). Stroop acertos −3,09 pontos (IC −11,43 a +5,25; p = 0,460); Stroop TR +0,020 s (IC −0,065 a +0,105; p = 0,635).
+Notas: exatidão do DM em passos de 5 pontos (20 tentativas); medianas e médias ajustadas divergem no TR do DM, na exatidão do Stroop e na GSR do vídeo (assimetria ou caudas). O resultado da exatidão do DM é secundário e descritivo.
+
+- Sensibilidade post hoc (notebook 49): Mann–Whitney bilateral, sem ajuste, nos 14 desfechos, com probabilidade de superioridade e Hodges–Lehmann (IC 95 % por bootstrap, 2000 réplicas); BH por família. Motivo: exatidão do DM em passos de 5 pontos e diferenças entre mediana e média.
+- Resultado: nenhum desfecho com q < 0,05 (menor q = 0,261). DM acertos: p = 0,065, probabilidade de superioridade de A 0,65 (IC 0,49 a 0,79), HL +5 pontos (IC 0 a +15); o OLS ajustado dava p = 0,011 e q = 0,043, de modo que o resultado depende do método. DM FC no vídeo: p = 0,060 (OLS 0,033). DM GSR na decisão: p = 0,057 (OLS 0,13). Restantes sem diferença de conclusão. A exatidão do DM e os dois casos limítrofes ficam como descritivos.
+- Exclusão por incumprimento da tarefa (Stroop, comportamento), decidida depois de ver os resultados: critério = exatidão abaixo do nível de acaso em ambas as runs. Só o sub-015 cumpre (3,3 % e 1,7 %; 3 acertos em 120 tentativas; todos os outros ≥ 74 %). [Evidência verificada: notas de recolha, questionário e/ou ficheiro PsychoPy.] Exatidão e TR do Stroop analisados sem o sub-015 (n = 27 A, 23 C) como análise primária do comportamento do Stroop; resultado com todos os participantes reportado em paralelo. fNIRS e fisiologia do Stroop: plano a priori mantido; sensibilidade sem o sub-015 em [resultado].
+- Critério (aplicado a todos os participantes): exatidão significativamente abaixo do acaso (teste binomial unilateral, p < 0,001). Stroop (acaso 50 %, 120 tentativas): só o sub-015 cumpre (3 acertos; p = 2,2e-31); os restantes têm p ≈ 1 (mínimo de acertos 89/120). DM (acaso 1/3, 20 tentativas; [confirmar nº de opções de resposta]): nenhum cumpre (menor p = 0,15, sub-024, 4/20).
+- Resultado do comportamento do Stroop sem o sub-015 (critério de incumprimento da tarefa; n = 27 A, 23 C): exatidão +0,14 pontos (IC 95 % −3,38 a +3,66; p = 0,938; g = 0,09); TR das corretas +0,033 s (IC −0,049 a +0,114; p = 0,420; g = 0,26). Com todos os participantes: exatidão −3,09 pontos (IC −11,43 a +5,25; p = 0,460) e TR +0,020 s (p = 0,635). BH na família de comportamento (4 testes), com o Stroop sem o sub-015: DM acertos q = 0,043; DM TR q = 0,56; Stroop acertos q = 0,94; Stroop TR q = 0,56.
+- Sensibilidade sem o sub-015 (Stroop inteiro; A n = 27, C n = 23): fisiologia, nenhum desfecho com p < 0,2 (menor p = 0,212, GSR incongruente); contraste GSR −0,037 µS (p = 0,484), contraste FC +0,42 bpm (p = 0,437). fNIRS, DLPFC bilateral (n = 45): variações ≤ 0,005 µM face à análise com todos; p entre 0,129 e 0,923 (HbO contraste +0,013 µM, p = 0,555; HbR contraste −0,009 µM, p = 0,129). Decisão: o sub-015 mantém-se no fNIRS e na fisiologia do Stroop; excluído só da exatidão e do TR.
+
+## 2026-12-15 — Associação cérebro-comportamento (DM), plano a priori
+Estado: fixado antes de correr; exploratório, sem hipótese direcional.
+- Pares (2): beta de decisão em HbO, DLPFC bilateral, por participante (como no notebook 47) × (1) acertos do DM (n de 20) e (2) TR médio das respostas corretas do DM.
+- Método: correlação de Spearman nos 51 participantes (ou nos que têm beta e comportamento), com intervalo de confiança por bootstrap; correlação parcial controlada por grupo (A/C) como complemento; resultado por grupo apenas descritivo.
+- Correção: Holm (m = 2). Sem outros desfechos, ROI ou cromóforos.
+- Sensibilidade: sem sub-005 e sem sub-015 (influentes no beta de decisão).
+- Limitação: n pequeno e beta de decisão com sinal fraco; a associação não prova relação causal.
