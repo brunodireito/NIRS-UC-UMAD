@@ -256,3 +256,49 @@ Estado: fixado antes de correr; exploratório, sem hipótese direcional.
 - Correção: Holm (m = 2). Sem outros desfechos, ROI ou cromóforos.
 - Sensibilidade: sem sub-005 e sem sub-015 (influentes no beta de decisão).
 - Limitação: n pequeno e beta de decisão com sinal fraco; a associação não prova relação causal.
+
+## 2026-12-15 — Associação cérebro-comportamento e interferência no TR (Stroop)
+Estado: fixado antes de correr; exploratório, sem hipótese direcional.
+
+Desfecho comportamental novo (post hoc): interferência no TR do Stroop = mediana do TR das respostas corretas incongruentes − congruentes, por run (mínimo 10 acertos por condição), média das duas runs. Calculado dos CSV do PsychoPy porque o Excel não tem TR por condição. Sub-015 excluído (critério de exatidão abaixo do acaso); sub-045: cópias manuais idênticas ignoradas. n = 50. Validação: TR congruente correlaciona 0,959 com o TR médio do Excel. Efeito médio +0,120 s (DP 0,096).
+- Comparação A vs C da interferência: reportada à parte, como post hoc, sem entrar na família BH dos 4 desfechos já registados.
+
+Correlações (família de 3, correção de Holm):
+1. DM: beta de decisão (HbO, DLPFC bilateral) × acertos do DM.
+2. DM: beta de decisão (HbO, DLPFC bilateral) × TR das corretas do DM.
+3. Stroop: contraste incongruente − congruente (HbO, DLPFC bilateral) × interferência no TR.
+- Método: Spearman com IC por bootstrap, nos participantes com ambas as medidas; correlação parcial controlada por grupo como complemento; por grupo só descritivo.
+- Sensibilidades: DM sem sub-005 e sem sub-015; Stroop sem sub-015 (já excluído do comportamento).
+- Limitações: o beta individual de fNIRS tem fiabilidade modesta, o que atenua as correlações; um resultado nulo não prova ausência de associação.
+
+## 2026-12-15 — Plano da fase final: comparações entre grupos e associações
+Estado: fixado antes de correr as análises de G2–G4 e A1–A3; exploratório quanto à direção (sem hipóteses direcionais).
+
+### Correção para testes múltiplos
+- Primária: Holm dentro de cada família (substitui o BH usado antes no comportamento; resultado principal inalterado: DM acertos, p = 0,0107 → ajustado 0,043 em ambos).
+- Sensibilidade: q de BH reportado no suplemento.
+- Justificação: famílias pequenas (2–6 testes), sem pressuposto de dependência entre desfechos, e cada resultado vira uma afirmação do artigo.
+
+### Comparações entre grupos (A vs C)
+- G1 comportamento (4): acertos e TR, DM e Stroop (Stroop sem sub-015; resultado com todos em paralelo).
+- G2 fNIRS (2): HbO, DLPFC bilateral: beta de decisão (DM) e contraste incongruente − congruente (Stroop). HbR no suplemento.
+- G3 autonómica (4): GSR e FC × (DM, contraste Stroop).
+- G4 MIQ-3 (4): total e 3 subescalas (visual interna, visual externa, cinestésica).
+- Interferência no TR do Stroop (post hoc, calculada dos CSV): reportada à parte, fora das famílias.
+- Nulos: reportar IC e teste de equivalência (TOST) com efeito mínimo de interesse declarado antes de correr.
+
+### Associações (amostra global, n ≈ 50)
+- A1 fNIRS × comportamento (3): beta DM × acertos e × TR; contraste Stroop × interferência no TR. Secundário: incongruente × TR incongruente.
+- A2 autonómica × comportamento (6): GSR e FC × (acertos DM, TR DM, interferência Stroop).
+- A3 fNIRS × MIQ-3 (2): pontuação total × (beta DM, contraste Stroop). Subescalas exploratórias, no suplemento.
+- Método: Spearman com IC por bootstrap; correlação parcial controlada por grupo como complemento; por grupo só descritivo.
+- Sensibilidades: DM sem sub-005 e sem sub-015.
+- Limitações: poder só para r ≈ 0,39 (n = 50) e d ≈ 0,8 (28 vs 23), valores aproximados; correlações tratadas como exploratórias; fiabilidade individual do beta de fNIRS modesta.
+
+### Narrativa dos Resultados
+1. Amostra, exclusões e verificações de manipulação (efeito de Stroop +0,120 s).
+2. Forest plot único (g com IC 95%) das famílias G1–G4.
+3. Mapa de correlações com IC por família (A1–A3), rotulado como exploratório.
+- Esclarecimento do plano A2 (2026-12-15, antes da execução): a fisiologia do DM é a da fase de decisão (`DM decisao GSR`, `DM decisao HR`), alinhada com o beta de decisão do fNIRS e com o desempenho. A fase de visualização do vídeo não entra nas famílias primárias.
+- Resultado das correlações (notebook 50, 2026-12-15): nenhuma associação primária (HbO) com Holm < 0,05; contraste Stroop × interferência ρ = −0,01 [−0,28; 0,28]; MIQ-3 total × betas de HbO ρ ≈ 0,01. Exploratórias: DM beta de HbR × TR (ρ = −0,38; Holm 0,033 na família suplementar) e DM FC × TR (ρ = 0,34; Holm 0,098); 2 de 29 testes com p < 0,05 (valor esperado pelo acaso ≈ 1,5). Sinais de HbO e HbR em sentidos fisiologicamente opostos e correlação da FC com o TR: possível componente sistémica; reportar como gerador de hipóteses, sem inferência de mecanismo.
+- Sensibilidade binomial dos acertos do DM (notebook 51, 2026-12-15): GLM binomial (sucessos em 20 tentativas; A vs C; ajuste para idade e sexo; erros robustos HC3): OR = 1,37 (IC 95% 1,08 a 1,73; p = 0,0089), concordante com o modelo linear primário (p ajustado = 0,0107; Holm 0,043 na família de 4). Mann–Whitney (p = 0,065) menos concordante, compatível com a escala discreta (0–20) e muitos empates. Modelo primário mantido; o binomial é sensibilidade.
