@@ -218,3 +218,9 @@ Código: notebook 48_sensibilidades_A_vs_C.ipynb, commit [hash]; pasta de saída
 6. Sem canais de 45 mm (S3_D2 e S6_D5, ambos no DLPFC): DM Decisão HbO +0,155 µM (n = 39); primária nos mesmos 39 participantes +0,144 µM. A queda vem sobretudo da perda de 6 participantes com ROI inválida.
 Leitura: nenhuma sensibilidade altera o padrão de ausência de diferenças confirmadas; achados do IFG tratados como exploratórios.
 Pendente: AR20 (exige parâmetro `modelos` em lote.py; GLM por defeito AR40); registos manuais do notebook 36; comportamento e fisiologia como resultados próprios; correlação cérebro-comportamento (a declarar antes de correr).
+
+## 2026-12-15 — QC fisiológico v0.2 (notebook 36)
+Regras (nirs_pipeline_qc_fisio_v0.2, cegas ao grupo; sinalizam, não excluem): HR inválido = fora de 40–180 bpm (inclui o código 511 do dispositivo); HR congelado = constante ≥ 60 s. Alteração face à v0.1 (constante ≥ 30 s; saltos > 20 bpm): feita depois de ver o resultado da v0.1 mas antes de qualquer análise de HR, por dar falsos positivos em HR baixo e pouco variável (por exemplo, sub-050, mediana de 46 a 49 bpm). Critério fisiológico, não baseado em desfecho.
+Resultado: HR ok em 95 de 102 runs no DM e 98 de 102 no Stroop; GSR ok em todas; SpO2 anormal em 3 (DM) e 2 (Stroop) runs; PPG ok em todas. Participantes com HR fora de "ok": A 4 de 28, C 2 de 23 (descritivo).
+Ocorrências comunicadas: sub-042 (falha de HR nas runs 1 de DM e Stroop; Stroop run 2 parcial), sub-047 (Stroop run 1 reparável, 511 bpm durante ~2,7 s), sub-015 (511 bpm nas runs 1 e 2 do DM e no Stroop run 1).
+Elegibilidade da sensibilidade GSR e FC: DM 95 runs (49 participantes); Stroop 98 runs (97 elegíveis mais 1 reparável; sub-024 run 1 sem fNIRS). Confirmado que a sensibilidade usou estas runs. Registo central: 19 linhas (8 manuais e 11 de auditoria).
