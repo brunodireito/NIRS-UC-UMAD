@@ -181,3 +181,40 @@ Estado: registado antes de abrir os resultados por ROI. Decidido depois de os ma
 - HbD: exploratório, 6 ROI, por fase/desfecho.
 - Modelo: diferença A − C ajustada para idade e sexo (OLS sobre o beta do participante), IC 95 %; Welch não ajustado em paralelo; g de Hedges.
 - Não se escolhem janelas, ROI ou variantes a partir das curvas ou dos resultados. Qualquer alteração fica registada com data e motivo.
+
+## 2026-12-15 — Registo de execução: curvas e análise por ROI (Stroop e Decision Making)
+Estado: registo de factos; sem interpretação. A análise por ROI foi decidida depois de os mapas por canal (20 canais) não mostrarem nenhum canal significativo após FDR e depois de ver as curvas descritivas do DM (ver entrada de 2026-12-10).
+
+Execuções
+- Curvas DM por run (notebook 45, commit ce9eb0d): 102 runs, 51 participantes, 0 falhas; ficheiro lote_dm_curvas_roi_20261210_073801.csv.
+- Curvas e figuras DM por grupo (notebook 46, commit 3ae063b): A n = 28, C n = 23; pasta dm_curvas_A_vs_C_20261210_074240.
+- Análise por ROI e mapas (notebook 47, commit [hash]): pasta roi_A_vs_C_20261210_224335. Betas do GLM (Stroop spm_0.005; DM v02), ROI = média dos canais utilizáveis, participante = média das runs; diferença A − C ajustada para idade e sexo (OLS), Welch e g de Hedges em paralelo.
+
+Famílias de testes (Holm; BH em paralelo)
+- Confirmatória: DLPFC bilateral, HbO e HbR, por desfecho (Stroop: Congruente, Incongruente, Contraste; DM: Visualização, Decisão): 10 testes, Holm com m = 2 por desfecho.
+- Secundária: 6 ROI hemisféricas, HbO e HbR, por desfecho e cromóforo: 60 testes, Holm com m = 6.
+- Exploratória: HbD nas 6 ROI: 30 testes.
+
+Resultados
+- Confirmatória: nenhum teste com p < 0,05 (menor p ajustado = 0,13: Stroop Contraste, HbR). DM, Decisão, HbO: Δ A − C = +0,247 µM (IC 95 % −0,081 a +0,575), p = 0,137, p Holm = 0,273, g = 0,40 (n = 23 e 22); HbR: p = 0,88. DM, Visualização: p = 0,95 (HbO) e 0,72 (HbR).
+- Secundária: 1 teste com p < 0,05 sem correção e com p Holm < 0,05: IFG esquerdo, Stroop, Contraste, HbR (Δ = −0,017 µM, IC 95 % −0,029 a −0,005; p = 0,0072; Holm = 0,043; g = −0,80). ROI de um único canal (S1_D1); o Holm foi aplicado só dentro da família de 6 ROI, não entre as 10 famílias secundárias. Tratado como achado exploratório, não confirmado. O teste seguinte tem p = 0,0504.
+- Exploratória (HbD): nenhum teste com p Holm < 0,05 (menor = 0,45).
+
+Controlo de qualidade registado
+- DM: a correlação temporal média HbO × HbR por ROI foi positiva (0,29 a 0,65 nas ROI do DLPFC), o que contraria a direção esperada em respostas neurovasculares. Diagnóstico no Stroop e sensibilidade com GSR e FC: pendentes.
+
+Pendente
+- Diagnóstico HbO × HbR no Stroop; sensibilidade com GSR e FC; sensibilidades do plano (AR20, sem o sub-015 run 1, sem as 6 "outras coletivas", sem canais de 45 mm, AB vs C); registos manuais do notebook 36; correlação cérebro-comportamento (a declarar antes de correr).
+
+## 2026-12-15 — Sensibilidades e controlos da análise ROI A vs C (notebook 48)
+Estado: análises de robustez decididas depois de ver a análise ROI por ROI (2026-12-10). Descritivas; sem correção de múltiplos testes; não alteram as famílias confirmatória, secundária e exploratória já registadas.
+Código: notebook 48_sensibilidades_A_vs_C.ipynb, commit [hash]; pasta de saída [pasta sensibilidades_A_vs_C_AAAAMMDD_HHMMSS]. Entradas: lote_dm_glm_fits_20261209_201421.csv (v02), lote Stroop (spm_0.005), demografia 01_Dataset_Demografia_MIQ-3_Comportamentais.xlsx. Medida: diferença A − C ajustada por idade e sexo, DLPFC bilateral, salvo indicação.
+
+1. Correlação HbO × HbR (curvas, 0–15 s): positiva em ambas as tarefas e em todas as ROI (DM: média 0,22 a 0,60; Stroop: 0,11 a 0,45), com 8 a 51 % dos participantes com correlação negativa. Limita a interpretação do HbR.
+2. GSR e FC no GLM: elegibilidade Stroop 98/102 runs (sem sensibilidade: sub-015 run 1, sub-024 run 1, sub-042) e DM 95/102 (sub-005, sub-015 sem sensibilidade; sub-020 r1, sub-042 r1, sub-051 r1 excluídas). Variação aumentada − referência ≤ 0,004 µM (HbO, exceto DM Decisão: −0,017) e ≤ 0,001 µM (HbR); sinal mantido em 9 de 10; aumentada dentro do IC da referência em 10 de 10. DM Decisão HbO: +0,247 (primária, n = 45), +0,166 (referência refitada, n = 43), +0,149 µM (aumentada); decomposição: participantes −0,079, fatia de amostras −0,002, GSR e FC −0,017.
+3. Influência individual (DM Decisão HbO): leave-one-out +0,159 a +0,284 µM; sem sub-015 (A, beta +1,415) +0,185; sem sub-005 e sub-015 +0,184 (IC 95 % −0,127 a +0,495; p = 0,238). Médias dos betas: A +0,080 µM (DP 0,50; n = 23), C −0,141 µM (DP 0,58; n = 22).
+4. Sem sub-015 run 1: DM Decisão HbO +0,247 → +0,233 µM (p 0,136 → 0,145); Stroop Contraste HbO +0,010 → +0,018 µM; restantes variações ≤ 0,005 µM.
+5. AB vs C (AB n = 22, C n = 23; as 6 "outras coletivas" excluídas): DM Decisão HbO +0,223 µM (p = 0,201; n = 39); Stroop HbO sem direção estável (−0,026 a +0,016 µM). Em 70 testes por ROI, 1 com p < 0,05 não corrigido: IFG direito, Stroop Contraste HbO (+0,095 µM; IC 95 % 0,008 a 0,182; p = 0,033). IFG esquerdo Stroop Contraste HbR: −0,017 µM (p = 0,007; n = 51) em A vs C e −0,012 µM (p = 0,060; n = 45) em AB vs C.
+6. Sem canais de 45 mm (S3_D2 e S6_D5, ambos no DLPFC): DM Decisão HbO +0,155 µM (n = 39); primária nos mesmos 39 participantes +0,144 µM. A queda vem sobretudo da perda de 6 participantes com ROI inválida.
+Leitura: nenhuma sensibilidade altera o padrão de ausência de diferenças confirmadas; achados do IFG tratados como exploratórios.
+Pendente: AR20 (exige parâmetro `modelos` em lote.py; GLM por defeito AR40); registos manuais do notebook 36; comportamento e fisiologia como resultados próprios; correlação cérebro-comportamento (a declarar antes de correr).
