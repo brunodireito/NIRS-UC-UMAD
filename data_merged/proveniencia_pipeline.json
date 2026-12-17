@@ -1,0 +1,24 @@
+[
+ {
+  "n_runs": 102,
+  "carimbo": {
+   "codigo_com_alteracoes": false,
+   "commit": "eb73657",
+   "mne": "1.12.1",
+   "nilearn": "0.14.1",
+   "numpy": "1.26.4",
+   "pandas": "3.0.6",
+   "python": "3.12.16",
+   "versao_epocas_stroop": "nirs_pipeline_epocas_stroop_v0.1",
+   "versao_fisio_stroop": "nirs_pipeline_fisio_stroop_v0.2",
+   "versao_glm": "nirs_pipeline_glm_v1.0_dm_v02",
+   "versao_glm_stroop": "nirs_pipeline_glm_v1.0_stroop_v0.1",
+   "versao_lote": "nirs_pipeline_lote_v0.1",
+   "versao_physio": "nirs_pipeline_physio_v0.2",
+   "versao_preprocess": "nirs_pipeline_v1.1_spec_dm_v2.0",
+   "versao_qc_fisio": "nirs_pipeline_qc_fisio_v0.2",
+   "versao_qc_sci": "nirs_pipeline_qc_sci_v0.1",
+   "versao_sensibilidades": "nirs_pipeline_sensibilidades_v0.1"
+  }
+ }
+]

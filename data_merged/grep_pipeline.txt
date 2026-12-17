@@ -1,0 +1,311 @@
+scripts\1.d_Preprocessing_analysis.ipynb:314: df_glm.to_csv(os.path.join(derivatives_data_path, f'sub-{p_id}_run-{run_id}_glm_lsa.csv'))
+scripts\10_auditoria_dados.ipynb:158: aud_dm.to_csv(SAIDA / "auditoria_dm.csv", index=False, encoding="utf-8-sig")
+scripts\10_auditoria_dados.ipynb:204: aud_st.to_csv(SAIDA / "auditoria_stroop.csv", index=False, encoding="utf-8-sig")
+scripts\10_auditoria_dados.ipynb:240: REGRAS.to_csv(SAIDA / "exclusoes.csv", index=False, encoding="utf-8-sig")
+scripts\10_auditoria_dados.ipynb:241: desv.to_csv(SAIDA / "desvios_auditoria.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:38: qc_roi = pd.DataFrame(linhas)
+scripts\20_dm_piloto_preprocess_glm.ipynb:40: qc.to_csv(SAIDA / "qc_runs.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:41: sci.to_csv(SAIDA / "sci_por_par.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:42: qc_roi.to_csv(SAIDA / "qc_roi.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:58: df_eventos.to_csv(SAIDA / "eventos_resumo.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:82: df_fits.to_csv(SAIDA / "glm_v02_ar40_por_canal.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:83: df_des.to_csv(SAIDA / "glm_v02_desenho.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:97: df_roi = pd.DataFrame(linhas)
+scripts\20_dm_piloto_preprocess_glm.ipynb:98: df_roi.to_csv(SAIDA / "betas_por_roi.csv", index=False, encoding="utf-8-sig")
+scripts\20_dm_piloto_preprocess_glm.ipynb:146: cmp.to_csv(SAIDA / "comparacao_v02_vs_A_piloto.csv", index=False, encoding="utf-8-sig")
+scripts\21_dm_piloto_epochs.ipynb:39: df_trials.to_csv(SAIDA / "epocas_por_tentativa.csv", index=False, encoding="utf-8-sig")
+scripts\21_dm_piloto_epochs.ipynb:50: df_run.to_csv(SAIDA / "epocas_por_canal.csv", index=False, encoding="utf-8-sig")
+scripts\21_dm_piloto_epochs.ipynb:52: roi_lin = []
+scripts\21_dm_piloto_epochs.ipynb:64: df_roi_ep = pd.DataFrame(roi_lin)
+scripts\21_dm_piloto_epochs.ipynb:65: df_roi_ep.to_csv(SAIDA / "epocas_por_roi.csv", index=False, encoding="utf-8-sig")
+scripts\21_dm_piloto_epochs.ipynb:91: df_conc.to_csv(SAIDA / "epocas_vs_glm.csv", index=False, encoding="utf-8-sig")
+scripts\21_dm_piloto_epochs.ipynb:109: df_conc_c.to_csv(SAIDA / "epocas_vs_glm_centrado.csv", index=False, encoding="utf-8-sig")
+scripts\21_dm_piloto_epochs.ipynb:145: fig.suptitle(f"{s} run {r}: média ± EP entre tentativas (ROI = média dos canais válidos)", y=0.995)
+scripts\22_dm_piloto_fisiologia.ipynb:61: qc.to_csv(SAIDA / "fisio_qc_auxiliares.csv", index=False, encoding="utf-8-sig")
+scripts\22_dm_piloto_fisiologia.ipynb:82: prep_tab.to_csv(SAIDA / "fisio_preparacao_vs_F_DM_39B3.csv", index=False, encoding="utf-8-sig")
+scripts\22_dm_piloto_fisiologia.ipynb:111: janelas.to_csv(SAIDA / "fisio_janelas_por_tentativa.csv", index=False, encoding="utf-8-sig")
+scripts\22_dm_piloto_fisiologia.ipynb:112: resumo_j.to_csv(SAIDA / "fisio_janelas_resumo.csv", encoding="utf-8-sig")
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:125: DISTANCIA_MIN_LONGA_M = 0.015
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:145: EPOCH_TMIN_S = -5.0
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:621: df_canais.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:627: df_anotacoes.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:633: df_contagem_eventos.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:792: df_intensidade_qc.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:1195: df_sci.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:1201: df_sci_pares.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:1788: df_ssr.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:2054: df_haemo_canais.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:2644: df_selecao_longos.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:2650: df_pares_longos.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:3005: df_retencao_epochs.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:3011: df_contagens_epochs.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:3017: epochs_sem_baseline.metadata.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:3523: df_respostas_medias.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:3774: df_inventario_run.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:3780: df_conteudo_zip.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:4033: df_problemas_tempo.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:4039: df_contexto_tempo.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:4232: df_fisio_trabalho.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:4239: df_qc_fisio_trabalho.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:4852: df_fisio_snirf.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:4859: df_resumo_aux.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:5161: df_fisio_preparada.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:5583: df_retencao_fisio.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:5589: df_contagens_fisio.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:6004: tabela.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:6401: df_verificacao_temporal.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:6407: df_resumo_referencias.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:6707: df_fases_glm_candidatas.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:6713: df_eventos_glm_candidatos.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:7144: design_glm_candidato.to_csv(caminho_design)
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:7146: df_correlacoes_design.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:7150: df_vif_design.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:7763: design_glm_ajuste.to_csv(caminhos_glm_ols["design"])
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:7765: df_betas_glm_ols.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:7770: df_diagnosticos_glm_ols.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:8201: tabela.to_csv(caminho, index=False)
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:8582: tabela.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:8588: design_glm_2hz.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:8883: df_comparacao_estimadores_ar.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:8889: df_coeficientes_referencia_ar.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:9131: tabela.to_csv(
+scripts\3.a_task_dm_single_subject_preprocess.ipynb:9700: tabela.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:845: piloto_qc_intensidade[chave].to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:968: DISTANCIA_MIN_LONGA_M_PILOTO = 0.015
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:1151: tabela_sci.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:1157: tabela_pares.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:1978: piloto_tabelas_haemo[chave].to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:2877: DISTANCIA_MIN_LONGA_M_PILOTO = limiar_mm / 1000
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:3158: piloto_selecao_longos[chave].to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:3164: piloto_pares_longos[chave].to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:3303: duracao_min_s=("duracao_s", "min"),
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:3544: TMIN_EPOCAS_PILOTO = -1.0
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:3818: epocas.metadata.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:3824: piloto_drop_logs_epocas[chave_fase].to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:4473: resultado["tabela"].to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:6359: df_amostra_analitica.to_csv(f, sep=";", index=False)
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:10875: tabela.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:10890: tabela.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:10897: tabela.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:10916: manifesto.to_csv(
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:20309: roi = {}
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:20336: df_mapa_roi_dm43 = pd.DataFrame(linhas)
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:20417: roi = {"S1_D2":"DLPFC","S3_D2":"DLPFC","S4_D2":"DLPFC","S4_D5":"DLPFC","S6_D5":"DLPFC","S7_D5":"DLPFC",
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:20745: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:20820: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21354: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21372: ROIS = {
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21377: MIN_VALIDOS = {"IFG_E": 1, "IFG_D": 1}
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21487: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21515: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21542: canais_roi = sorted({c for v in ROIS.values() for c in v})
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21652: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21788: res["sel"].to_csv(dest["sel"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21789: res["sci"].to_csv(dest["sci"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21819: df_lote_dm67.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21976: res["sel"].to_csv(destinos["sel"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:21977: res["sci"].to_csv(destinos["sci"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22014: df_lote_dm67.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22171: res["sel"].to_csv(destinos["sel"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22172: res["sci"].to_csv(destinos["sci"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22209: df_lote_dm67.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22503: fits_run.to_csv(destino["fits"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22504: pd.concat(eventos_run, ignore_index=True).to_csv(destino["eventos"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22539: globals()[nome].to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22902: fits_run.to_csv(destino["fits"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22904: todos_eventos.to_csv(destino["eventos"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:22974: tabela.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23025: ROI_MAP = {
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23032: MIN_CANAIS = {"DLPFC": 2, "FP": 2, "IFG": 1}
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23091: df_roi = (
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23099: n_roi = pd.Series(ROI_MAP).apply(lambda t: t).value_counts().to_dict()
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23184: tabela.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23197: roi = pd.read_csv(sorted(PASTA_CHECKPOINTS.glob("df_roi_dm70_*.csv"))[-1], encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23265: roi = pd.read_csv(sorted(PASTA_CHECKPOINTS.glob("df_roi_dm70_*.csv"))[-1], encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23366: roi = pd.read_csv(sorted(PASTA_CHECKPOINTS.glob("df_roi_dm70_*.csv"))[-1], encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23553: roi = pd.read_csv(sorted(PASTA_CHECKPOINTS.glob("df_roi_dm70_*.csv"))[-1], encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23637: MIN_TENTATIVAS = 8
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23818: fits.to_csv(destino["fits"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23819: eventos.to_csv(destino["eventos"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23890: tabela.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:23938: MIN_TENTATIVAS = 8
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24119: fits.to_csv(destino["fits"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24120: eventos.to_csv(destino["eventos"], index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24191: tabela.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24220: ROI_MAP = {
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24227: MIN_CANAIS = {"DLPFC": 2, "FP": 2, "IFG": 1}
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24351: agg.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24483: tr.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:24930: tabela.to_csv(caminho, index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25402: df.to_csv(PASTA_ST / f"df_stroop_audit_fst01_{CARIMBO}.csv", index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25467: def plana_frac(y, fs, min_s=5.0):
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25500: df.to_csv(PASTA_FIS / f"df_fisio_qc_ffis01_{CARIMBO}.csv", index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25665: df.to_csv(PASTA_FIS / f"df_hr_ppg_vs_dev_ffis02_{CARIMBO}.csv", index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25712: reg.to_csv(PASTA_REG / "registo_exclusoes_v1.csv", index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25785: df.to_csv(PASTA_ST / f"df_stroop_runs_audit_fst03_{CARIMBO}.csv", index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25825: BIN_S, LIM_DIF, MIN_SEQ = 10, 10.0, 3
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25923: df.to_csv(PASTA_FIS / "df_hr_janelas_ffis03.csv", index=False, encoding="utf-8-sig")
+scripts\3.b1_task_dm_preprocess_double-subject_pilot.ipynb:25947: reg2.to_csv(PASTA_REG / "registo_exclusoes_v2.csv", index=False, encoding="utf-8-sig")
+scripts\3.b2_task_dm_epochs_double-subject_pilot.ipynb:912: video_min_s=("video_ate_decisao_s", "min"),
+scripts\3.b2_task_dm_epochs_double-subject_pilot.ipynb:914: intervalo_130_150_min_s=("decisao_ate_fixpos_s", "min"),
+scripts\3.b2_task_dm_epochs_double-subject_pilot.ipynb:2813: bmin_edm11 = (
+scripts\30_stroop_piloto_preprocess_glm.ipynb:67: equiv.to_csv(SAIDA / "stroop_preprocessamento_vs_3c1.csv", index=False, encoding="utf-8-sig")
+scripts\30_stroop_piloto_preprocess_glm.ipynb:94: desenho_tab.to_csv(SAIDA / "stroop_desenho_diagnostico.csv", index=False, encoding="utf-8-sig")
+scripts\30_stroop_piloto_preprocess_glm.ipynb:136: fits_ref.to_csv(SAIDA / "stroop_glm_ref_ar40.csv", index=False, encoding="utf-8-sig")
+scripts\30_stroop_piloto_preprocess_glm.ipynb:137: diag.to_csv(SAIDA / "stroop_glm_ref_diagnostico.csv", encoding="utf-8-sig")
+scripts\30_stroop_piloto_preprocess_glm.ipynb:150: iso.to_csv(SAIDA / "stroop_efeito_isolado_por_condicao.csv", index=False, encoding="utf-8-sig")
+scripts\30_stroop_piloto_preprocess_glm.ipynb:196: sens_tab.to_csv(SAIDA / "stroop_sensibilidades_contraste.csv", index=False, encoding="utf-8-sig")
+scripts\31_stroop_piloto_epochs.ipynb:75: blocos_ep.to_csv(SAIDA / "stroop_epocas_janela_por_bloco_canal.csv", index=False, encoding="utf-8-sig")
+scripts\31_stroop_piloto_epochs.ipynb:76: resumo.to_csv(SAIDA / "stroop_epocas_resumo.csv", encoding="utf-8-sig")
+scripts\31_stroop_piloto_epochs.ipynb:77: sens.to_csv(SAIDA / "stroop_epocas_sensibilidade_baseline.csv", encoding="utf-8-sig")
+scripts\31_stroop_piloto_epochs.ipynb:121: conc.to_csv(SAIDA / "stroop_concordancia_epocas_glm.csv", index=False, encoding="utf-8-sig")
+scripts\32_stroop_piloto_fisiologia.ipynb:69: qc.to_csv(SAIDA / "stroop_fisio_qc_auxiliares.csv", index=False, encoding="utf-8-sig")
+scripts\32_stroop_piloto_fisiologia.ipynb:80: prep_tab.to_csv(SAIDA / "stroop_fisio_preparacao.csv", index=False, encoding="utf-8-sig")
+scripts\32_stroop_piloto_fisiologia.ipynb:94: tab.to_csv(SAIDA / "stroop_fisio_janelas_por_bloco.csv", index=False, encoding="utf-8-sig")
+scripts\32_stroop_piloto_fisiologia.ipynb:95: resumo.to_csv(SAIDA / "stroop_fisio_resumo_run_condicao.csv", index=False, encoding="utf-8-sig")
+scripts\32_stroop_piloto_fisiologia.ipynb:96: dif.to_csv(SAIDA / "stroop_fisio_diferenca_condicoes.csv", encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:75: aud.to_csv(SAIDA / "stroop_sens_auditoria_desenhos.csv", index=False, encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:76: corr.to_csv(SAIDA / "stroop_sens_correlacoes_regressores.csv", index=False, encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:111: fit_ref.to_csv(SAIDA / "stroop_sens_fit_referencia_cobertura_comum.csv", index=False, encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:112: fit_aum.to_csv(SAIDA / "stroop_sens_fit_mais_GSRz_HRz.csv", index=False, encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:113: diag.to_csv(SAIDA / "stroop_sens_diagnosticos.csv", index=False, encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:128: comp.to_csv(SAIDA / "stroop_sens_comparacao_por_canal.csv", index=False, encoding="utf-8-sig")
+scripts\34_stroop_piloto_sensibilidade_gsr_hr.ipynb:129: resumo.to_csv(SAIDA / "stroop_sens_comparacao_resumo.csv", encoding="utf-8-sig")
+scripts\35_qc_sci_lote_pares_curtos.ipynb:70: tudo.to_csv(CSV_PARES, index=False, encoding="utf-8-sig")
+scripts\35_qc_sci_lote_pares_curtos.ipynb:71: pd.DataFrame(erros, columns=["tarefa", "sujeito", "run", "erro"]).to_csv(SAIDA / "qc_sci_erros.csv", index=False, encoding="utf-8-sig")
+scripts\35_qc_sci_lote_pares_curtos.ipynb:105: resumo.to_csv(SAIDA / "qc_sci_resumo_por_run.csv", index=False, encoding="utf-8-sig")
+scripts\35_qc_sci_lote_pares_curtos.ipynb:109: resumo.to_csv(SAIDA / "qc_sci_resumo_por_run.csv", index=False, encoding="utf-8-sig")
+scripts\36_qc_fisiologia_lote_e_registo.ipynb:46: pd.DataFrame(linhas).to_csv(CSV_QC, index=False, encoding="utf-8-sig")
+scripts\36_qc_fisiologia_lote_e_registo.ipynb:48: pd.DataFrame(linhas).to_csv(CSV_QC, index=False, encoding="utf-8-sig")
+scripts\36_qc_fisiologia_lote_e_registo.ipynb:112: _ = registo.to_csv(BASE / "registo" / "registo_anomalias.csv", index=False, encoding="utf-8-sig")
+scripts\41_stroop_grupos_curvas.ipynb:31: GRUPOS.to_csv(destino, index=False, encoding="utf-8-sig")
+scripts\41_stroop_grupos_curvas.ipynb:36: ev.to_csv(config.CHECKPOINTS_STROOP / f"lista_eventos_grupos_{lote.marca_tempo()}.csv", index=False, encoding="utf-8-sig")
+scripts\41_stroop_grupos_curvas.ipynb:56: bp.to_csv(config.CHECKPOINTS_STROOP / f"betas_roi_participante_{lote.marca_tempo()}.csv", index=False, encoding="utf-8-sig")
+scripts\42_stroop_mapas_canal_A_vs_C.ipynb:47: MIN_N = 10
+scripts\42_stroop_mapas_canal_A_vs_C.ipynb:56: tab = mapas.teste_canais(bp, GRUPOS, min_n=MIN_N)
+scripts\42_stroop_mapas_canal_A_vs_C.ipynb:65: res.to_csv(config.CHECKPOINTS_STROOP / f"mapas_canal_A_vs_C_{marca}.csv", index=False, encoding="utf-8-sig")
+scripts\44_dm_mapas_canal_A_vs_C.ipynb:44: MIN_N = 10
+scripts\44_dm_mapas_canal_A_vs_C.ipynb:321: min_n=MIN_N,
+scripts\44_dm_mapas_canal_A_vs_C.ipynb:347: betas_dm.to_csv(
+scripts\44_dm_mapas_canal_A_vs_C.ipynb:352: res_dm.to_csv(
+scripts\44_dm_mapas_canal_A_vs_C.ipynb:357: GRUPOS.to_csv(
+scripts\44_dm_mapas_canal_A_vs_C.ipynb:388: resumo.to_csv(
+scripts\45_dm_curvas_roi_lote.ipynb:58: curvas.to_csv(CHK / f"lote_dm_curvas_roi_{marca}.csv", index=False, encoding="utf-8-sig")
+scripts\46_dm_curvas_grupos_A_vs_C.ipynb:60: ev.to_csv(SAIDA / "lista_eventos_grupos.csv", index=False, encoding="utf-8-sig")
+scripts\46_dm_curvas_grupos_A_vs_C.ipynb:69: cg.to_csv(SAIDA / "curvas_grupo.csv", index=False, encoding="utf-8-sig")
+scripts\46_dm_curvas_grupos_A_vs_C.ipynb:83: resumo.to_csv(SAIDA / "resumo_janelas_grupo.csv", index=False, encoding="utf-8-sig")
+scripts\47_roi_A_vs_C_stroop_dm.ipynb:122: res.to_csv(SAIDA / "testes_roi_A_vs_C.csv", index=False, encoding="utf-8-sig")
+scripts\47_roi_A_vs_C_stroop_dm.ipynb:123: part.to_csv(SAIDA / "betas_roi_participante.csv", index=False, encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:96: resumo_r.to_csv(SAIDA_S / "correlacao_hbo_hbr.csv", encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:112: sens_roi = pd.concat(linhas, ignore_index=True)
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:113: sens_roi.to_csv(SAIDA_S / "sensibilidade_dlpfc.csv", index=False, encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:131: comp.round(4).to_csv(SAIDA_S / "comparacao_dlpfc_aum_vs_ref.csv", encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:147: cmp3.round(4).to_csv(SAIDA_S / "decomposicao_efeitos_dlpfc.csv", encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:165: res_ex.round(4).to_csv(SAIDA_S / "influencia_exclusoes_dm_decisao_hbo.csv", index=False, encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:166: loo.round(4).to_csv(SAIDA_S / "leave_one_out_dm_decisao_hbo.csv", index=False, encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:184: res_run.round(4).to_csv(SAIDA_S / "sem_sub015_run1_dlpfc.csv", index=False, encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:232: res_g.round(4).to_csv(SAIDA_S / "sens_AB_vs_C_e_sem_45mm.csv", index=False, encoding="utf-8-sig")
+scripts\48_sensibilidades_roi_A_vs_C_stroop_dm.ipynb:233: ctrl45.to_csv(SAIDA_S / "controlo_amostra_sem_45mm.csv", index=False, encoding="utf-8-sig")
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:50: MIN_VALIDOS = 3
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:123: res.round(5).to_csv(SAIDA_S / "fisio_comportamento_A_vs_C.csv", index=False, encoding="utf-8-sig")
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:240: mw.round(5).to_csv(SAIDA_S / "sens_postos_mann_whitney.csv", index=False, encoding="utf-8-sig")
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:305: fam.round(5).to_csv(SAIDA_S / "comportamento_sem_sub015_stroop.csv", index=False, encoding="utf-8-sig")
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:336: MIN_ACERTOS = 10
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:346: pp.round(5).to_csv(SAIDA_S / "stroop_rt_por_participante.csv", encoding="utf-8-sig")
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:389: MIN_ACERTOS = 10
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:399: pp.round(5).to_csv(SAIDA_S / "stroop_rt_por_participante.csv", encoding="utf-8-sig")
+scripts\49_fisio_comportamento_A_vs_C_stroop_dm.ipynb:491: d.to_csv(PASTA / f"tabela_participante_{k}.csv", index=False, encoding="utf-8-sig")
+scripts\5.a_demografia amostra.ipynb:160: tabela_demografia.to_excel(caminho_tabela)
+scripts\5.a_demografia amostra.ipynb:667: resumo.to_excel(writer, sheet_name="Resumo", index=False)
+scripts\5.a_demografia amostra.ipynb:668: conferencia.to_excel(writer, sheet_name="Conferencia_ID", index=False)
+scripts\5.a_demografia amostra.ipynb:669: auditoria.to_excel(writer, sheet_name="Auditoria", index=False)
+scripts\5.a_demografia amostra.ipynb:670: rever_modalidades.to_excel(
+scripts\5.a_demografia amostra.ipynb:673: pd.DataFrame({"Texto": [paragrafo]}).to_excel(
+scripts\5.a_demografia amostra.ipynb:681: resumo.to_csv(
+scripts\5.a_demografia amostra.ipynb:1054: levantamento.to_excel(
+scripts\5.a_demografia amostra.ipynb:1496: df_descritivos.to_excel(
+scripts\5.a_demografia amostra.ipynb:2495: tabela.to_excel(writer, sheet_name=nome, index=False)
+scripts\5.a_demografia amostra.ipynb:2521: df_resultados.to_csv(
+scripts\5.a_demografia amostra.ipynb:2527: df_descritivos.to_csv(
+scripts\5.a_demografia amostra.ipynb:2533: df_normalidade.to_csv(
+scripts\5.a_demografia amostra.ipynb:2539: df_variancias.to_csv(
+scripts\5.a_demografia amostra.ipynb:2545: df_extremos.to_csv(
+scripts\5.a_demografia amostra.ipynb:3472: tabela.to_excel(writer, sheet_name=nome, index=False)
+scripts\5.a_demografia amostra.ipynb:3503: tabela.to_csv(
+scripts\5.b_Imagetica motora.ipynb:215: df.to_csv(
+scripts\5.b_Imagetica motora.ipynb:220: df.to_excel(
+scripts\50_correlacoes_fnirs_fisio_comportamento_miq3.ipynb:9: P_ROI = BASE / "08_Processamento_DM_N51" / "analises_grupos" / "roi_A_vs_C_20261210_224335" / "betas_roi_participante.csv"
+scripts\50_correlacoes_fnirs_fisio_comportamento_miq3.ipynb:41: def beta(tarefa, desfecho, cromo, roi="DLPFC_bilateral"):
+scripts\50_correlacoes_fnirs_fisio_comportamento_miq3.ipynb:42: d = bb[(bb.tarefa == tarefa) & (bb.desfecho == desfecho) & (bb.cromoforo == cromo) & (bb.roi == roi)]
+scripts\50_correlacoes_fnirs_fisio_comportamento_miq3.ipynb:108: res.to_csv(SAIDA / "correlacoes_resultados.csv", index=False, encoding="utf-8-sig")
+scripts\50_correlacoes_fnirs_fisio_comportamento_miq3.ipynb:109: pd.concat({f"{n}": s for _, nx, x, ny, y, _ in P for n, s in ((nx, x), (ny, y))}, axis=1).to_csv(SAIDA / "entrada_correlacoes.csv", encoding="utf-8-sig")
+scripts\51_MIQ-3.ipynb:10: P_ROI = BASE / "08_Processamento_DM_N51" / "analises_grupos" / "roi_A_vs_C_20261210_224335" / "betas_roi_participante.csv"
+scripts\51_MIQ-3.ipynb:25: def beta(tarefa, desfecho, cromo, roi="DLPFC_bilateral"):
+scripts\51_MIQ-3.ipynb:26: d = bb[(bb.tarefa == tarefa) & (bb.desfecho == desfecho) & (bb.cromoforo == cromo) & (bb.roi == roi)]
+scripts\51_MIQ-3.ipynb:65: r = tst[(tst.tarefa == t) & (tst.desfecho == dsf) & (tst.roi == "DLPFC_bilateral") & (tst.cromoforo == cr)].iloc[0]
+scripts\51_MIQ-3.ipynb:71: SUM.to_csv(SAIDA / "resumo_grupos.csv", index=False, encoding="utf-8-sig")
+scripts\6.a_fnirs_single_subject_DM.ipynb:206: DISTANCIA_MIN_LONGA_M = 0.015
+scripts\6.a_fnirs_single_subject_DM.ipynb:276: df_contraste.to_csv(caminho_csv, index=False)
+scripts\6.a_fnirs_single_subject_DM.ipynb:681: df_canais.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:687: df_anotacoes.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:693: df_contagem_eventos.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:1021: df_sci.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:1027: df_sci_pares.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:1488: df_ssr.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:1629: df_curtos_auditoria.to_csv(
+scripts\6.a_fnirs_single_subject_DM.ipynb:1818: df_haemo_canais.to_csv(
+scripts\6.b_fisiologia_single_subject_DM.ipynb:248: df_fisiologia.to_csv(caminho_csv_fisio, index=False)
+scripts\7.a_guilherme_multirun_fnirs_DM.ipynb:26: DISTANCIA_MIN_LONGA_M = 0.015
+scripts\7.a_guilherme_multirun_fnirs_DM.ipynb:149: df_mestre_fnirs.to_csv(caminho_csv_final, index=False)
+scripts\7.b_guilherme_multirun_fisio_DM.ipynb:22: DISTANCIA_MIN_LONGA_M = 0.015
+scripts\7.b_guilherme_multirun_fisio_DM.ipynb:186: df_mestre.to_csv(caminho_csv_final, index=False)
+scripts\7.b_guilherme_multirun_fisio_DM.ipynb:342: df_mestre.to_csv(caminho_csv_final, index=False)
+scripts\7.c_guilherme_multirun_fnirs_Stroop.ipynb:25: DISTANCIA_MIN_LONGA_M = 0.015
+scripts\7.c_guilherme_multirun_fnirs_Stroop.ipynb:163: df_mestre.to_csv(caminho_csv_final, index=False)
+scripts\7.d_guilherme_multirun_fisio_Stroop.ipynb:161: df_mestre.to_csv(caminho_csv_final, index=False)
+scripts\8.a_mergefiles_quest_and_psychopy.ipynb:88: merge_dataset.to_excel(
+scripts\8.b_merge_dados_fnirs_spa_tk_DM.ipynb:67: df_master.to_csv(caminho_exportacao, index=False)
+scripts\8.c_merge_dados_fnirs_spa_tk_Stroop.ipynb:58: df_master.to_csv(caminho_exportacao, index=False)
+scripts\9.a_inferencia neurofisiologica.ipynb:205: df_final.to_excel(ficheiro_saida, index=False)
+scripts\9.a_inferencia neurofisiologica.ipynb:389: df_final.to_excel(ficheiro_saida, index=False)
+scripts\9.a_inferencia neurofisiologica.ipynb:419: MIN_N = 3
+scripts\9.a_inferencia neurofisiologica.ipynb:629: tabela.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:963: df_resultados.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:1183: df_corr.to_excel(ficheiro_saida, index=False)
+scripts\9.a_inferencia neurofisiologica.ipynb:1323: df_corr.to_excel(ficheiro_saida, index=False)
+scripts\9.a_inferencia neurofisiologica.ipynb:2257: auditoria.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:2262: ids_so_fisiologia.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:2267: master.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:2544: ).to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:2550: pd.DataFrame(verificacoes).to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:2582: corr.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:2587: corr.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:2731: corr_hr[colunas].to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:3282: tabela.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:3291: resumo.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:3297: auditoria_ids.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:3303: dados_longos.to_excel(
+scripts\9.a_inferencia neurofisiologica.ipynb:3365: medias.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:3370: ns.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:3422: escalas.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:4074: geometria.to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:4083: ).to_csv(
+scripts\9.a_inferencia neurofisiologica.ipynb:4097: ]).to_csv(
+scripts\nirs_pipeline\analise_roi.py:93: def teste_roi(bp, grupos, demog=None, covariaveis=("idade", "sexo_masc"), min_n=10):
+scripts\nirs_pipeline\analise_roi.py:216: "Células A e C: beta médio por participante (ROI = média dos canais utilizáveis por run; média das runs) e n válido | Cinzento: sem dados ou n < mínimo por grupo.\n"
+scripts\nirs_pipeline\lote.py:28: MIN_TENTATIVAS_DM = 8
+scripts\nirs_pipeline\lote.py:447: df.to_csv(p / f"{nome}.csv", index=False, encoding="utf-8-sig")
+scripts\nirs_pipeline\lote.py:496: df.to_csv(c, index=False, encoding="utf-8-sig")
+scripts\nirs_pipeline\mapas.py:69: def teste_canais(bp, grupos, coluna_grupo="grupo", a="A", c="C", min_n=10, equal_var=False):
+scripts\nirs_pipeline\mapas_roi.py:14: COR_ROI = {"DLPFC_E": "#c0392b", "DLPFC_D": "#e67e22", "FP_E": "#1f77b4", "FP_D": "#17becf", "IFG_E": "#2ca02c", "IFG_D": "#9467bd"}
+scripts\nirs_pipeline\mapas_roi.py:15: NOME_ROI = {"DLPFC_E": "DLPFC esq.", "DLPFC_D": "DLPFC dir.", "FP_E": "Frontopolar esq.", "FP_D": "Frontopolar dir.",
+scripts\nirs_pipeline\mapas_roi.py:66: por_roi = _canais_roi(sonda)
+scripts\nirs_pipeline\mapas_roi.py:67: em_roi = set().union(*[set(v["canal"]) for v in por_roi.values()])
+scripts\nirs_pipeline\mapas_roi.py:95: por_roi, em_roi = _base(ax, sonda)
+scripts\nirs_pipeline\physio.py:37: HR_CONGELADO_MIN_S = 60.0
+scripts\nirs_pipeline\physio.py:208: def segmentos_congelados(t, y, min_s=HR_CONGELADO_MIN_S):
+scripts\nirs_pipeline\physio_stroop.py:25: MIN_BLOCOS_VALIDOS = 3
+scripts\nirs_pipeline\qc_sci.py:18: CURTO_MAX_M, LONGO_MIN_M = 0.010, 0.015
+scripts\nirs_pipeline\rois.py:4: ROIS = {
+scripts\nirs_pipeline\rois.py:12: FORA_DAS_ROI_HEMISFERICAS = ["S4_D4", "S5_D4", "S2_D1", "S2_D3", "S8_D6", "S8_D7"]
+scripts\nirs_pipeline\rois.py:13: MIN_VALIDOS = {"DLPFC_E": 2, "DLPFC_D": 2, "IFG_E": 1, "IFG_D": 1, "FP_E": 2, "FP_D": 2}

@@ -1,0 +1,73 @@
+{
+  "commit": "6ff119e04fd0d51e22b43bf0352aa9bd81ed5d43",
+  "criado": "2026-12-10T22:43:44",
+  "dm_fits": "lote_dm_glm_fits_20261209_201421.csv",
+  "sha256_dm_fits": "3c5ad8a8c6f2526937e1a7b7984be910f122830955234644948a39b482318894",
+  "stroop_variante": "spm_0.005",
+  "dm_variante": "v02",
+  "desfechos": {
+    "DM": {
+      "Visualização": "beta_video_uM",
+      "Decisão": "beta_decisao_uM"
+    },
+    "Stroop": {
+      "Congruente": "beta_Congruente_uM",
+      "Incongruente": "beta_Incongruente_uM",
+      "Contraste": "contraste_Incongruente_menos_Congruente_uM"
+    }
+  },
+  "roi": {
+    "DLPFC_E": [
+      "S1_D2",
+      "S3_D2",
+      "S4_D2"
+    ],
+    "DLPFC_D": [
+      "S4_D5",
+      "S6_D5",
+      "S7_D5"
+    ],
+    "IFG_E": [
+      "S1_D1"
+    ],
+    "IFG_D": [
+      "S7_D7"
+    ],
+    "FP_E": [
+      "S3_D3",
+      "S3_D4",
+      "S5_D3"
+    ],
+    "FP_D": [
+      "S5_D6",
+      "S6_D4",
+      "S6_D6"
+    ]
+  },
+  "min_validos": {
+    "DLPFC_E": 2,
+    "DLPFC_D": 2,
+    "IFG_E": 1,
+    "IFG_D": 1,
+    "FP_E": 2,
+    "FP_D": 2
+  },
+  "agregacao": "media dos canais utilizaveis por run; media das runs por participante; bilateral so com ambas as ROI validas",
+  "modelo": "OLS beta ~ grupo + idade + sexo (A - C), Welch em paralelo",
+  "familias": {
+    "confirmatoria": [
+      "tarefa",
+      "desfecho"
+    ],
+    "secundaria_6ROI": [
+      "tarefa",
+      "desfecho",
+      "cromoforo"
+    ],
+    "exploratoria_hbd": [
+      "tarefa",
+      "desfecho"
+    ]
+  },
+  "correcao": "Holm (principal), BH (paralelo)"
+}

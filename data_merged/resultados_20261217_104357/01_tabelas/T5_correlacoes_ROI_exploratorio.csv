@@ -1,0 +1,71 @@
+﻿Família (exploratória),ROI/medida,Y,N,ρ [IC 95%],p,p Holm (entre ROI),ρ parcial (grupo),p parcial
+HBO · DM decisão × acertos,DLPFC_D DM decisão,DM acertos (n),50,0.26 [-0.02; 0.50],.068,.477,0.23,.106
+HBO · DM decisão × TR,DLPFC_D DM decisão,DM TR (s),50,-0.19 [-0.44; 0.11],.189,1.000,-0.17,.245
+HBO · Stroop contraste × interferência,DLPFC_D Stroop contraste,Interferência TR (s),50,-0.11 [-0.35; 0.15],.429,1.000,-0.11,.470
+HBO · DM decisão × MIQ-3,DLPFC_D DM decisão,MIQ-3 total,50,0.09 [-0.18; 0.37],.520,1.000,0.08,.580
+HBO · Stroop contraste × MIQ-3,DLPFC_D Stroop contraste,MIQ-3 total,51,0.08 [-0.21; 0.35],.575,1.000,0.07,.608
+HBR · DM decisão × acertos,DLPFC_D DM decisão,DM acertos (n),50,0.24 [-0.07; 0.51],.088,.613,0.26,.072
+HBR · DM decisão × TR,DLPFC_D DM decisão,DM TR (s),50,-0.31 [-0.56; -0.03],.026,.132,-0.32,.024
+HBR · Stroop contraste × interferência,DLPFC_D Stroop contraste,Interferência TR (s),50,0.08 [-0.23; 0.38],.575,1.000,0.06,.659
+HBR · DM decisão × MIQ-3,DLPFC_D DM decisão,MIQ-3 total,50,0.13 [-0.16; 0.40],.374,1.000,0.13,.367
+HBR · Stroop contraste × MIQ-3,DLPFC_D Stroop contraste,MIQ-3 total,51,-0.04 [-0.32; 0.27],.791,1.000,-0.02,.876
+HBO · DM decisão × acertos,DLPFC_E DM decisão,DM acertos (n),45,0.17 [-0.10; 0.45],.256,1.000,0.14,.361
+HBO · DM decisão × TR,DLPFC_E DM decisão,DM TR (s),45,-0.20 [-0.48; 0.11],.196,1.000,-0.17,.284
+HBO · Stroop contraste × interferência,DLPFC_E Stroop contraste,Interferência TR (s),45,0.04 [-0.24; 0.33],.771,1.000,0.06,.720
+HBO · DM decisão × MIQ-3,DLPFC_E DM decisão,MIQ-3 total,45,-0.03 [-0.34; 0.27],.828,1.000,-0.05,.761
+HBO · Stroop contraste × MIQ-3,DLPFC_E Stroop contraste,MIQ-3 total,46,-0.13 [-0.40; 0.17],.391,1.000,-0.14,.363
+HBR · DM decisão × acertos,DLPFC_E DM decisão,DM acertos (n),45,-0.02 [-0.31; 0.27],.892,1.000,-0.02,.922
+HBR · DM decisão × TR,DLPFC_E DM decisão,DM TR (s),45,-0.30 [-0.55; -0.00],.049,.147,-0.31,.041
+HBR · Stroop contraste × interferência,DLPFC_E Stroop contraste,Interferência TR (s),45,-0.06 [-0.36; 0.23],.680,1.000,-0.09,.576
+HBR · DM decisão × MIQ-3,DLPFC_E DM decisão,MIQ-3 total,45,0.09 [-0.20; 0.38],.574,1.000,0.09,.568
+HBR · Stroop contraste × MIQ-3,DLPFC_E Stroop contraste,MIQ-3 total,46,-0.08 [-0.37; 0.22],.580,1.000,-0.07,.655
+HBO · DM decisão × acertos,DLPFC_bilateral DM decisão,DM acertos (n),45,0.24 [-0.06; 0.50],.113,.678,0.21,.163
+HBO · DM decisão × TR,DLPFC_bilateral DM decisão,DM TR (s),45,-0.24 [-0.53; 0.09],.116,.810,-0.21,.167
+HBO · Stroop contraste × interferência,DLPFC_bilateral Stroop contraste,Interferência TR (s),45,-0.01 [-0.29; 0.27],.953,1.000,0.01,.969
+HBO · DM decisão × MIQ-3,DLPFC_bilateral DM decisão,MIQ-3 total,45,0.01 [-0.30; 0.32],.934,1.000,0.0,.994
+HBO · Stroop contraste × MIQ-3,DLPFC_bilateral Stroop contraste,MIQ-3 total,46,0.01 [-0.27; 0.28],.964,1.000,-0.0,.977
+HBR · DM decisão × acertos,DLPFC_bilateral DM decisão,DM acertos (n),45,0.20 [-0.14; 0.48],.179,1.000,0.21,.177
+HBR · DM decisão × TR,DLPFC_bilateral DM decisão,DM TR (s),45,-0.37 [-0.62; -0.06],.011,.067,-0.38,.010
+HBR · Stroop contraste × interferência,DLPFC_bilateral Stroop contraste,Interferência TR (s),45,0.05 [-0.26; 0.35],.745,1.000,0.03,.831
+HBR · DM decisão × MIQ-3,DLPFC_bilateral DM decisão,MIQ-3 total,45,0.19 [-0.12; 0.45],.223,.892,0.19,.228
+HBR · Stroop contraste × MIQ-3,DLPFC_bilateral Stroop contraste,MIQ-3 total,46,-0.01 [-0.33; 0.30],.928,1.000,0.0,.995
+HBO · DM decisão × acertos,FP_D DM decisão,DM acertos (n),51,0.08 [-0.20; 0.35],.574,1.000,0.07,.623
+HBO · DM decisão × TR,FP_D DM decisão,DM TR (s),51,-0.06 [-0.35; 0.25],.659,1.000,-0.06,.689
+HBO · Stroop contraste × interferência,FP_D Stroop contraste,Interferência TR (s),50,0.06 [-0.20; 0.32],.688,1.000,0.06,.665
+HBO · DM decisão × MIQ-3,FP_D DM decisão,MIQ-3 total,51,0.04 [-0.26; 0.31],.773,1.000,0.04,.797
+HBO · Stroop contraste × MIQ-3,FP_D Stroop contraste,MIQ-3 total,51,0.03 [-0.28; 0.33],.820,1.000,0.03,.846
+HBR · DM decisão × acertos,FP_D DM decisão,DM acertos (n),51,0.05 [-0.22; 0.33],.717,1.000,0.05,.728
+HBR · DM decisão × TR,FP_D DM decisão,DM TR (s),51,-0.25 [-0.53; 0.05],.073,.147,-0.25,.076
+HBR · Stroop contraste × interferência,FP_D Stroop contraste,Interferência TR (s),50,-0.03 [-0.31; 0.27],.823,1.000,-0.04,.810
+HBR · DM decisão × MIQ-3,FP_D DM decisão,MIQ-3 total,51,0.34 [0.08; 0.58],.016,.114,0.34,.017
+HBR · Stroop contraste × MIQ-3,FP_D Stroop contraste,MIQ-3 total,51,-0.02 [-0.32; 0.25],.888,1.000,-0.02,.900
+HBO · DM decisão × acertos,FP_E DM decisão,DM acertos (n),51,0.15 [-0.12; 0.43],.282,1.000,0.16,.259
+HBO · DM decisão × TR,FP_E DM decisão,DM TR (s),51,-0.12 [-0.41; 0.16],.397,1.000,-0.12,.392
+HBO · Stroop contraste × interferência,FP_E Stroop contraste,Interferência TR (s),50,0.13 [-0.15; 0.38],.380,1.000,0.14,.345
+HBO · DM decisão × MIQ-3,FP_E DM decisão,MIQ-3 total,51,-0.00 [-0.29; 0.27],.995,1.000,0.0,.998
+HBO · Stroop contraste × MIQ-3,FP_E Stroop contraste,MIQ-3 total,51,-0.02 [-0.28; 0.24],.880,1.000,-0.03,.831
+HBR · DM decisão × acertos,FP_E DM decisão,DM acertos (n),51,-0.06 [-0.35; 0.22],.675,1.000,-0.08,.595
+HBR · DM decisão × TR,FP_E DM decisão,DM TR (s),51,-0.31 [-0.57; -0.01],.026,.132,-0.31,.030
+HBR · Stroop contraste × interferência,FP_E Stroop contraste,Interferência TR (s),50,-0.01 [-0.28; 0.26],.921,1.000,-0.02,.875
+HBR · DM decisão × MIQ-3,FP_E DM decisão,MIQ-3 total,51,0.32 [0.04; 0.55],.024,.123,0.31,.027
+HBR · Stroop contraste × MIQ-3,FP_E Stroop contraste,MIQ-3 total,51,-0.12 [-0.37; 0.17],.421,1.000,-0.11,.454
+HBO · DM decisão × acertos,IFG_D DM decisão,DM acertos (n),51,0.09 [-0.18; 0.36],.516,1.000,0.1,.483
+HBO · DM decisão × TR,IFG_D DM decisão,DM TR (s),51,-0.08 [-0.34; 0.20],.579,1.000,-0.08,.569
+HBO · Stroop contraste × interferência,IFG_D Stroop contraste,Interferência TR (s),50,-0.09 [-0.37; 0.20],.538,1.000,-0.06,.659
+HBO · DM decisão × MIQ-3,IFG_D DM decisão,MIQ-3 total,51,-0.02 [-0.28; 0.28],.871,1.000,-0.02,.881
+HBO · Stroop contraste × MIQ-3,IFG_D Stroop contraste,MIQ-3 total,51,0.22 [-0.09; 0.50],.130,.907,0.2,.168
+HBR · DM decisão × acertos,IFG_D DM decisão,DM acertos (n),51,-0.08 [-0.32; 0.18],.580,1.000,-0.06,.686
+HBR · DM decisão × TR,IFG_D DM decisão,DM TR (s),51,-0.26 [-0.50; 0.04],.070,.147,-0.27,.058
+HBR · Stroop contraste × interferência,IFG_D Stroop contraste,Interferência TR (s),50,-0.20 [-0.47; 0.11],.155,1.000,-0.19,.185
+HBR · DM decisão × MIQ-3,IFG_D DM decisão,MIQ-3 total,51,-0.09 [-0.37; 0.20],.517,1.000,-0.09,.557
+HBR · Stroop contraste × MIQ-3,IFG_D Stroop contraste,MIQ-3 total,51,0.03 [-0.27; 0.33],.862,1.000,0.02,.911
+HBO · DM decisão × acertos,IFG_E DM decisão,DM acertos (n),51,0.08 [-0.22; 0.34],.576,1.000,0.09,.526
+HBO · DM decisão × TR,IFG_E DM decisão,DM TR (s),51,-0.06 [-0.36; 0.23],.652,1.000,-0.07,.632
+HBO · Stroop contraste × interferência,IFG_E Stroop contraste,Interferência TR (s),50,-0.04 [-0.28; 0.23],.789,1.000,-0.04,.797
+HBO · DM decisão × MIQ-3,IFG_E DM decisão,MIQ-3 total,51,0.01 [-0.26; 0.30],.925,1.000,0.02,.909
+HBO · Stroop contraste × MIQ-3,IFG_E Stroop contraste,MIQ-3 total,51,-0.01 [-0.30; 0.29],.920,1.000,-0.02,.916
+HBR · DM decisão × acertos,IFG_E DM decisão,DM acertos (n),51,-0.12 [-0.35; 0.15],.401,1.000,-0.12,.388
+HBR · DM decisão × TR,IFG_E DM decisão,DM TR (s),51,-0.37 [-0.60; -0.10],.007,.052,-0.37,.008
+HBR · Stroop contraste × interferência,IFG_E Stroop contraste,Interferência TR (s),50,0.03 [-0.29; 0.35],.833,1.000,-0.01,.934
+HBR · DM decisão × MIQ-3,IFG_E DM decisão,MIQ-3 total,51,0.32 [0.06; 0.56],.020,.123,0.33,.021
+HBR · Stroop contraste × MIQ-3,IFG_E Stroop contraste,MIQ-3 total,51,-0.10 [-0.38; 0.20],.473,1.000,-0.07,.619
